@@ -270,7 +270,10 @@
   #engineRight.aiprompts .tick{color:#eef3fa}
   #engineRight.aiprompts .engine-side .btn{background:linear-gradient(120deg,#f4f8fc,#c2cee0);color:#061020;box-shadow:0 10px 30px -12px rgba(231,238,248,.6)}
   @media(min-width:901px){.engine.right{margin-left:0;margin-right:calc(-1 * min(240px, 32px + max(0px, (100vw - 1168px) / 2)))}}
-  .engine.swapping{filter:blur(12px);opacity:0;transform:scale(.985)}
+  @keyframes swapOut{to{opacity:0;filter:blur(12px);transform:scale(.985)}}
+  @keyframes swapIn{from{opacity:0;filter:blur(12px);transform:scale(.985)}}
+  .engine.swapping{animation:swapOut .19s ease forwards}
+  .engine.swapping-in{animation:swapIn .23s cubic-bezier(.2,.7,.2,1) both}
   @media(max-width:900px){.engine.right{margin-right:0}}
   .engine .kick{margin-bottom:10px}
   .engine h3{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.025em;font-weight:820;margin-bottom:10px}
@@ -579,6 +582,8 @@
       }
       btn.setAttribute('aria-pressed', state!==0?'true':'false');
     }
+    var animating=false;
+    function swap(){ state=(state+1)%states.length; render(); }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var OUT=190, IN=230;
 
@@ -593,9 +598,11 @@
       if(rbox) rbox.classList.add('swapping');
       window.setTimeout(function(){
         swap();
-        box.classList.remove('swapping');
-        if(rbox) rbox.classList.remove('swapping');
+        box.classList.remove('swapping'); box.classList.add('swapping-in');
+        if(rbox){ rbox.classList.remove('swapping'); rbox.classList.add('swapping-in'); }
         window.setTimeout(function(){
+          box.classList.remove('swapping-in');
+          if(rbox) rbox.classList.remove('swapping-in');
           animating=false; btn.disabled=false;
         }, IN);
       }, OUT);
