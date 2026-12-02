@@ -11,8 +11,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>rober — tools and apps that could change your life</title>
-<meta name="description" content="rober builds free tools and apps. No data collected at all, no keys, no sign-ups — install and everything is on.">
+<title>Asterion — tools and apps that could change your life</title>
+<meta name="description" content="Asterion builds free tools and apps. No data collected at all, no keys, no sign-ups — install and everything is on.">
 <style>
   :root{
     --void:#07090c;
@@ -69,11 +69,11 @@
     font-size:14px;font-weight:750;letter-spacing:-.005em;color:var(--ink);
     transition:transform .16s,border-color .16s,background .16s,box-shadow .16s,color .16s;
   }
-  nav .logo svg{box-sizing:content-box;padding:5px;border-radius:7px;background:rgba(231,238,248,.09);stroke-width:3.2;transition:background .16s}
+  nav .logo svg{box-sizing:content-box;padding:5px;border-radius:7px;background:rgba(231,238,248,.09);stroke-width:2.1;transition:background .16s,transform .16s}
   nav .logo:hover{transform:translateY(-1px);border-color:rgba(231,238,248,.34);color:var(--cyan);
     background:linear-gradient(180deg,rgba(231,238,248,.09),rgba(231,238,248,.02));
     box-shadow:0 8px 22px -14px rgba(231,238,248,.7)}
-  nav .logo:hover svg{background:rgba(231,238,248,.18)}
+  nav .logo:hover svg{background:rgba(231,238,248,.18);transform:translateY(-1px) rotate(-4deg)}
   nav .logo:active{transform:translateY(0)}
   nav .logo:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   @media(max-width:560px){nav .logo{padding:7px 13px 7px 9px;font-size:13.5px;gap:7px}}
@@ -245,31 +245,31 @@
   .news-retry:hover{border-color:#2c3646}
   @media(max-width:560px){.news-head{padding:18px 18px 14px}.news-msg{padding:18px}.news-avatar{width:44px;height:44px}}
 
-  .engine{justify-self:stretch;width:auto;max-width:none;border:1px solid rgba(122,170,255,.45);border-radius:11px;padding:30px;
-    background:radial-gradient(520px circle at 0% 0%,rgba(58,134,255,.30),transparent 62%),rgba(20,32,52,.55);
+  .engine{justify-self:stretch;width:auto;max-width:none;border:1px solid rgba(122,170,255,.24);border-radius:11px;padding:30px;
+    background:radial-gradient(520px circle at 0% 0%,rgba(58,134,255,.15),transparent 62%),rgba(20,32,52,.5);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(58,134,255,.7)}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(58,134,255,.35)}
   @media(min-width:901px){.engine{margin-left:calc(-1 * min(240px, 32px + max(0px, (100vw - 1168px) / 2)))}}
   .engine .kick{color:#3a86ff}
   .engine .kick::before{background:#3a86ff}
   .engine .tick{color:#3a86ff}
   .engine .engine-side .btn{background:linear-gradient(120deg,#5b9bff,#3a86ff);color:#061020;box-shadow:0 10px 30px -12px rgba(58,134,255,.8)}
-  #engineLeft{background:radial-gradient(520px circle at 0% 0%,rgba(201,214,230,.24),transparent 62%),rgba(26,31,40,.55);border-color:rgba(201,214,230,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(201,214,230,.55)}
+  #engineLeft{background:radial-gradient(520px circle at 0% 0%,rgba(201,214,230,.12),transparent 62%),rgba(26,31,40,.5);border-color:rgba(201,214,230,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
   #engineLeft .kick{color:#cdd8e6}
   #engineLeft .kick::before{background:#cdd8e6}
   #engineLeft .tick{color:#cdd8e6}
   #engineLeft .engine-side .btn{background:linear-gradient(120deg,#dbe4ef,#c2cfe0);color:#061020;box-shadow:0 10px 30px -12px rgba(201,214,230,.5)}
-  #engineLeft.leaked{background:radial-gradient(520px circle at 0% 0%,rgba(176,181,188,.20),transparent 62%),rgba(26,28,32,.55);border-color:rgba(176,181,188,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(176,181,188,.5)}
+  #engineLeft.leaked{background:radial-gradient(520px circle at 0% 0%,rgba(176,181,188,.10),transparent 62%),rgba(26,28,32,.5);border-color:rgba(176,181,188,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(176,181,188,.28)}
   #engineLeft.leaked .kick{color:#c9ced6}
   #engineLeft.leaked .kick::before{background:#c9ced6}
   #engineLeft.leaked .tick{color:#c9ced6}
   #engineLeft.leaked .engine-side .btn{background:linear-gradient(120deg,#d7dbe1,#b9bec6);color:#0b0d10;box-shadow:0 10px 30px -12px rgba(176,181,188,.5)}
-  #engineRight{background:radial-gradient(520px circle at 100% 0%,rgba(201,214,230,.24),transparent 62%),rgba(26,31,40,.55);border-color:rgba(201,214,230,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(201,214,230,.55)}
+  #engineRight{background:radial-gradient(520px circle at 100% 0%,rgba(201,214,230,.12),transparent 62%),rgba(26,31,40,.5);border-color:rgba(201,214,230,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
   #engineRight .kick{color:#cdd8e6}
   #engineRight .kick::before{background:#cdd8e6}
   #engineRight .tick{color:#cdd8e6}
   #engineRight .engine-side .btn{background:linear-gradient(120deg,#dbe4ef,#c2cfe0);color:#061020;box-shadow:0 10px 30px -12px rgba(201,214,230,.5)}
-  #engineRight.aiprompts{background:radial-gradient(520px circle at 100% 0%,rgba(231,238,248,.26),transparent 62%),rgba(20,25,34,.55);border-color:rgba(231,238,248,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 12px 44px -24px rgba(231,238,248,.6)}
+  #engineRight.aiprompts{background:radial-gradient(520px circle at 100% 0%,rgba(231,238,248,.13),transparent 62%),rgba(20,25,34,.5);border-color:rgba(231,238,248,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(231,238,248,.32)}
   #engineRight.aiprompts .kick{color:#eef3fa}
   #engineRight.aiprompts .kick::before{background:#eef3fa}
   #engineRight.aiprompts .tick{color:#eef3fa}
@@ -303,6 +303,22 @@
   header .wrap{max-width:none}
   nav .news-btn{height:32px;padding:0 12px;border-radius:8px}
   nav .btn{height:32px;padding:0 14px;border-radius:8px;font-size:13px}
+
+  .nav-actions .dc-btn{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:#fff;color:#0a0d12;box-shadow:0 10px 24px -16px rgba(244,248,252,.55);transition:transform .16s ease,box-shadow .16s ease}
+  .nav-actions .dc-btn svg{width:19px;height:19px;display:block;transform:translateY(.5px)}
+  .nav-actions .dc-btn:hover{transform:translateY(-1px) rotate(-3deg);box-shadow:0 14px 30px -16px rgba(244,248,252,.7)}
+  .nav-actions .dc-btn:active{transform:translateY(0) rotate(0)}
+  .nav-actions .dc-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+  .engine .kick{justify-content:center;margin-left:-16px;margin-right:-16px}
+  .engine .kick::before,.engine .kick::after{content:"";flex:1 1 0;width:auto;height:1px;min-width:14px;background:currentColor;opacity:.38;margin:0 13px}
+  .engine .engine-side .btn,#engineLeft .engine-side .btn,#engineLeft.leaked .engine-side .btn,#engineRight .engine-side .btn,#engineRight.aiprompts .engine-side .btn{background:rgba(244,248,252,.06);border:1px solid rgba(244,248,252,.12);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px -22px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .engine .engine-side .btn:hover,#engineLeft .engine-side .btn:hover,#engineLeft.leaked .engine-side .btn:hover,#engineRight .engine-side .btn:hover,#engineRight.aiprompts .engine-side .btn:hover{background:rgba(244,248,252,.11);border-color:rgba(244,248,252,.22);color:#fff}
+
+  .rating{border-radius:10px 15px 11px 16px;background:linear-gradient(180deg,rgba(20,26,36,.84),rgba(12,16,22,.72));border-color:rgba(231,238,248,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px -24px rgba(0,0,0,.9);transform:rotate(-.6deg)}
+  .rating:hover{transform:rotate(0deg) translateY(-1px);border-color:rgba(231,238,248,.28)}
+  .rating .rs{display:inline-block;transform:rotate(-8deg);animation:rtwinkle 5s ease-in-out infinite}
+  @keyframes rtwinkle{0%,100%{transform:rotate(-8deg) scale(1);opacity:.8}50%{transform:rotate(-3deg) scale(1.12);opacity:1}}
 </style>
 </head>
 <body>
@@ -312,7 +328,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.84em;height:.84em;flex:none;transform:translateY(-.045em)"><path d="M11.08 3.32a1.55 1.55 0 0 1 1.84 0l7.33 5.49c.47.35.75.9.75 1.49V19A2.4 2.4 0 0 1 18.6 21.4H5.4A2.4 2.4 0 0 1 3 19v-8.7c0-.59.28-1.14.75-1.49l7.33-5.49Z"/><path d="M9.7 21.4v-4.95a2.3 2.3 0 0 1 4.6 0V21.4"/></svg> Home</a>
+      <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.92em;height:.92em;flex:none;transform:translateY(-.03em)"><path d="M3.6 11.3 11.5 4.4a.7.7 0 0 1 .9 0l8 6.9"/><path d="M5.3 9.9v8.4a2.1 2.1 0 0 0 2.1 2.1h9.2a2.1 2.1 0 0 0 2.1-2.1V9.9"/><path d="M9.7 20.4V16a2.3 2.3 0 0 1 4.6 0v4.4"/><path d="M16.4 6.6V4.3"/><path d="M7.9 12.7h1.5"/><circle cx="13.2" cy="17.5" r=".45" fill="currentColor" stroke="none"/></svg> Home</a>
       <div class="nl">
         <a href="info.html">Info</a>
         <a href="reviews.html">Reviews</a>
@@ -320,10 +336,7 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="news-btn" id="newsBtn" type="button" aria-haspopup="dialog" aria-controls="newsModal">
-          <span class="news-dot" aria-hidden="true"></span>News
-        </button>
-        <a class="btn btn-p" href="https://discord.gg/xa55bzKVTQ" target="_blank" rel="noopener">Discord</a>
+        <a class="dc-btn" href="https://discord.gg/xa55bzKVTQ" target="_blank" rel="noopener" aria-label="Join our Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
       </div>
     </nav>
   </div>
@@ -355,7 +368,7 @@
           <span><b id="ratingScore">5</b> stars total</span>
           <span class="rc" id="ratingCount">(1 review)</span>
         </a>
-        <h1 class="lens watermark" aria-label="ROBER"><canvas class="wm-canvas" aria-hidden="true"></canvas></h1>
+        <h1 class="lens watermark" aria-label="Asterion"><canvas class="wm-canvas" aria-hidden="true"></canvas></h1>
         <button class="morebtn" id="moreBtn" type="button" aria-pressed="false">More software</button>
       </div>
       <div class="engine right rust reveal" id="engineRight">
@@ -395,7 +408,7 @@
     <ul>
       <li><span class="tick bullet" aria-hidden="true"></span><span><b>8 games</b> — arcade, puzzle, logic</span></li>
       <li><span class="tick bullet" aria-hidden="true"></span><span><b>Runs in-browser</b> — nothing to install</span></li>
-      <li><span class="tick bullet" aria-hidden="true"></span><span><b>All ours</b> — built by rober, not copied</span></li>
+      <li><span class="tick bullet" aria-hidden="true"></span><span><b>All ours</b> — built by Asterion, not copied</span></li>
     </ul>
     <div class="engine-side">
       <a class="btn btn-ug" href="games/">Check it out →</a>
@@ -447,7 +460,7 @@
       <h2>Our Team</h2>
     </div>
     <div class="team reveal">
-      <div class="member"><div class="who"><img class="avatar" src="team-neutronic.webp" alt="rober"><span class="mname">rober</span></div><span class="mrole">Developer</span></div>
+      <div class="member"><div class="who"><img class="avatar" src="team-neutronic.webp" alt="Asterion"><span class="mname">Asterion</span></div><span class="mrole">Developer</span></div>
       <div class="member"><div class="who"><img class="avatar" src="team-silent.png" alt="Silent"><span class="mname">Silent</span></div><span class="mrole">Tester</span></div>
       <div class="member"><div class="who"><img class="avatar" src="team-eternal.png" alt="Eternal"><span class="mname">Eternal</span></div><span class="mrole">partner + advertisement</span></div>
       <div class="member"><div class="who"><span class="avatar av-black">O</span><span class="mname">Opencode</span></div><span class="mrole">Exploit Reporter</span></div>
@@ -482,9 +495,9 @@
   <div class="news-card" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
     <button class="mail-x" id="newsClose" type="button" aria-label="Close">&times;</button>
     <div class="news-head">
-      <img class="news-avatar" src="team-neutronic.webp" alt="rober profile picture">
+      <img class="news-avatar" src="team-neutronic.webp" alt="Asterion profile picture">
       <div>
-        <h3 id="newsTitle">rober</h3>
+        <h3 id="newsTitle">Asterion</h3>
         <span class="news-sub">Developer</span>
       </div>
     </div>
@@ -495,7 +508,7 @@
 <footer>
   <div class="wrap">
     <div class="fr">
-      <a class="logo" href="#"><img class="mark" src="logo.png" alt="rober logo"> rober</a>
+      <a class="logo" href="#"><img class="mark" src="logo.png" alt="Asterion logo"> Asterion</a>
       <div class="fl">
         <a href="reviews.html">Reviews</a>
         <a href="#">Instagram</a>
@@ -503,7 +516,7 @@
         <a href="#">X</a>
         <a href="https://discord.gg/xa55bzKVTQ" target="_blank" rel="noopener">Discord</a>
       </div>
-      <span class="copy">© 2026 rober</span>
+      <span class="copy">© 2026 Asterion</span>
     </div>
   </div>
 </footer>
@@ -899,7 +912,7 @@
     var DPR=Math.min(window.devicePixelRatio||1,2);
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var INK='#eef2f7', CYAN='#e7eef8', LIGHT='#f4f8fc', BLUE='#c2cee0';
-    var WORD='ROBER';
+    var WORD='Asterion';
 
     var base=document.createElement('canvas'), bctx=base.getContext('2d');
     var bright=document.createElement('canvas'), rctx=bright.getContext('2d');
