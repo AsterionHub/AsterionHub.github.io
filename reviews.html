@@ -74,7 +74,7 @@
   #addReviewBtn{border-radius:10px}
 
   .revgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
-  .revcarousel{position:relative;overflow:hidden;margin:0 -10px;padding:6px 10px;
+  .revcarousel{position:relative;left:50%;transform:translateX(-50%);overflow:hidden;width:min(1720px,calc(100vw - 40px));padding:6px 16px;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
     mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
   .revcarousel .revgrid.revflex,.revcarousel .revgrid.revtrack{display:flex;flex-wrap:nowrap;width:max-content;align-items:stretch}
@@ -218,9 +218,9 @@
     <div class="revgrid" id="reviewList">
       <div class="review" data-stars="5">
         <div class="who">
-          <img class="avatar" src="team-neutronic.webp" alt="Asterion profile picture">
+          <img class="avatar" src="team-neutronic.webp" alt="Carosel profile picture">
           <div>
-            <div class="name">Asterion</div>
+            <div class="name">Carosel</div>
             <div class="role">Developer</div>
           </div>
         </div>
