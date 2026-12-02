@@ -355,7 +355,7 @@
           <span><b id="ratingScore">5</b> stars total</span>
           <span class="rc" id="ratingCount">(1 review)</span>
         </a>
-        <h1 class="lens watermark" aria-label="ROBER SQUAD"><canvas class="wm-canvas" aria-hidden="true"></canvas></h1>
+        <h1 class="lens watermark" aria-label="ROBER"><canvas class="wm-canvas" aria-hidden="true"></canvas></h1>
         <button class="morebtn" id="moreBtn" type="button" aria-pressed="false">More software</button>
       </div>
       <div class="engine right rust reveal" id="engineRight">
@@ -899,7 +899,8 @@
     var DPR=Math.min(window.devicePixelRatio||1,2);
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var INK='#eef2f7', CYAN='#e7eef8', LIGHT='#f4f8fc', BLUE='#c2cee0';
-    var L1='ROBER', L2='SQUAD';
+    var WORD='OBER';
+    var MARK_W=100, MARK_H=140;
 
     var base=document.createElement('canvas'), bctx=base.getContext('2d');
     var bright=document.createElement('canvas'), rctx=bright.getContext('2d');
@@ -924,16 +925,41 @@
       c.textBaseline='middle';
     }
 
-    function drawText(c,text,y,f){
+    function drawText(c,text,x,y,f){
       setFont(c);
-      var w=c.measureText(text).width;
-      var x=(W-w)/2;
       c.lineJoin='round';
       c.lineCap='round';
       c.lineWidth=Math.max(DPR,fontSizeDev*0.014);
       c.strokeStyle=(f>1?'#f3f7fd':'#e7ecf4');
       c.strokeText(text,x,y);
-      return w;
+    }
+
+    function markPath(c,x,y,h){
+      var s=h/MARK_H;
+      var l=x-MARK_W*s/2, t=y-h/2;
+      c.beginPath();
+      c.moveTo(l, t);
+      c.lineTo(l+70*s, t);
+      c.lineTo(l+100*s, t+18*s);
+      c.lineTo(l+100*s, t+140*s);
+      c.lineTo(l+78*s, t+140*s);
+      c.lineTo(l+58*s, t+66*s);
+      c.lineTo(l+24*s, t+66*s);
+      c.lineTo(l+24*s, t+140*s);
+      c.lineTo(l, t+140*s);
+      c.closePath();
+      c.moveTo(l+24*s, t+16*s);
+      c.lineTo(l+72*s, t+16*s);
+      c.lineTo(l+86*s, t+30*s);
+      c.lineTo(l+86*s, t+50*s);
+      c.lineTo(l+24*s, t+50*s);
+      c.closePath();
+    }
+
+    function drawMark(c,x,y,h,f){
+      markPath(c,x,y,h);
+      c.fillStyle=(f>1?'#f6f9fd':'#eef2f7');
+      c.fill('evenodd');
     }
 
     function build(){
@@ -951,12 +977,14 @@
       fontDev=weight+' '+fontSizeDev+'px '+family;
 
       setFont(bctx);
-      var w1=bctx.measureText(L1).width;
-      var w2=bctx.measureText(L2).width;
-      contentW=Math.max(w1,w2);
+      var wText=bctx.measureText(WORD).width;
+      var markH=fontSizeDev*0.70;
+      var markW=markH*MARK_W/MARK_H;
+      var gap=Math.max(lsDev,fontSizeDev*0.10);
+      contentW=wText+markW+gap;
       var pad=Math.round(fontSizeDev*0.30);
       W=Math.ceil(contentW+pad*2);
-      H=Math.ceil(lineHeightDev*2+pad*2);
+      H=Math.ceil(lineHeightDev+pad*2);
 
       base.width=bright.width=temp.width=frame.width=W;
       base.height=bright.height=temp.height=frame.height=H;
@@ -964,17 +992,18 @@
       canvas.style.width=(W/DPR)+'px';
       canvas.style.height=(H/DPR)+'px';
 
-      var y1=pad+lineHeightDev*0.5;
-      var y2=pad+lineHeightDev*1.5;
+      var y=pad+lineHeightDev*0.5;
 
       bctx.clearRect(0,0,W,H);
       rctx.clearRect(0,0,W,H);
-      drawText(bctx,L1,y1,1);
-      drawText(bctx,L2,y2,1);
-      drawText(rctx,L1,y1,1.22);
-      drawText(rctx,L2,y2,1.22);
-
       contentLeft=(W-contentW)/2;
+      var markX=contentLeft+markW/2;
+      var textX=contentLeft+markW+gap;
+      drawMark(bctx,markX,y,markH,1);
+      drawText(bctx,WORD,textX,y,1);
+      drawMark(rctx,markX,y,markH,1.22);
+      drawText(rctx,WORD,textX,y,1.22);
+
       px=cx=W*0.5; py=cy=H*0.5; press=pressT=0;
     }
 
