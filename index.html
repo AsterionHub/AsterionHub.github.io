@@ -899,8 +899,7 @@
     var DPR=Math.min(window.devicePixelRatio||1,2);
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var INK='#eef2f7', CYAN='#e7eef8', LIGHT='#f4f8fc', BLUE='#c2cee0';
-    var WORD='OBER';
-    var MARK_RATIO=0.7185;
+    var WORD='ROBER';
 
     var base=document.createElement('canvas'), bctx=base.getContext('2d');
     var bright=document.createElement('canvas'), rctx=bright.getContext('2d');
@@ -934,39 +933,6 @@
       c.strokeText(text,x,y);
     }
 
-    function markPath(c,x,y,h){
-      var s=h/1000;
-      var l=x-h*MARK_RATIO/2, t=y-h/2;
-      var sw=163*s, top=t+sw/2, stem=l+sw/2, bot=t+1000*s-sw/2;
-      var R=228*s, Cx=stem+R, cy=top+R, jy=top+2*R;
-      c.beginPath();
-      c.moveTo(stem, bot);
-      c.lineTo(stem, top);
-      c.lineTo(Cx, top);
-      c.arc(Cx, cy, R, -Math.PI/2, Math.PI/2);
-      c.lineTo(stem, jy);
-      c.moveTo(Cx, jy);
-      c.lineTo(l+637*s, bot);
-      c.lineWidth=sw;
-      c.lineJoin='round';
-      c.lineCap='round';
-    }
-
-    function drawMark(c,x,y,h,f){
-      markPath(c,x,y,h);
-      var sw=c.lineWidth;
-      c.strokeStyle=(f>1?'#f3f7fd':'#e7ecf4');
-      c.stroke();
-      var t=Math.max(DPR,fontSizeDev*0.014);
-      if(sw>t*2+1){
-        c.globalCompositeOperation='destination-out';
-        markPath(c,x,y,h);
-        c.lineWidth=sw-t*2;
-        c.stroke();
-        c.globalCompositeOperation='source-over';
-      }
-    }
-
     function build(){
       var cs=getComputedStyle(h1);
       var fontSize=parseFloat(cs.fontSize)||64;
@@ -983,16 +949,7 @@
 
       setFont(bctx);
       var wText=bctx.measureText(WORD).width;
-      var hm=bctx.measureText('H');
-      var capH=hm.actualBoundingBoxAscent+hm.actualBoundingBoxDescent;
-      if(!isFinite(capH)||capH<=0) capH=fontSizeDev*0.72;
-      var om=bctx.measureText('O');
-      var oAsc=om.actualBoundingBoxAscent, oDesc=om.actualBoundingBoxDescent;
-      var midOff=(isFinite(oAsc)&&isFinite(oDesc))?(oAsc-oDesc)/2:0;
-      var markH=capH;
-      var markW=markH*MARK_RATIO;
-      var gap=Math.max(lsDev,fontSizeDev*0.11);
-      contentW=wText+markW+gap;
+      contentW=wText;
       var pad=Math.round(fontSizeDev*0.30);
       W=Math.ceil(contentW+pad*2);
       H=Math.ceil(lineHeightDev+pad*2);
@@ -1004,17 +961,12 @@
       canvas.style.height=(H/DPR)+'px';
 
       var y=pad+lineHeightDev*0.5;
-      var markY=y-midOff;
 
       bctx.clearRect(0,0,W,H);
       rctx.clearRect(0,0,W,H);
       contentLeft=(W-contentW)/2;
-      var markX=contentLeft+markW/2;
-      var textX=contentLeft+markW+gap;
-      drawMark(bctx,markX,markY,markH,1);
-      drawText(bctx,WORD,textX,y,1);
-      drawMark(rctx,markX,markY,markH,1.22);
-      drawText(rctx,WORD,textX,y,1.22);
+      drawText(bctx,WORD,contentLeft,y,1);
+      drawText(rctx,WORD,contentLeft,y,1.22);
 
       px=cx=W*0.5; py=cy=H*0.5; press=pressT=0;
     }
