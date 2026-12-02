@@ -954,8 +954,17 @@
 
     function drawMark(c,x,y,h,f){
       markPath(c,x,y,h);
+      var sw=c.lineWidth;
       c.strokeStyle=(f>1?'#f3f7fd':'#e7ecf4');
       c.stroke();
+      var t=Math.max(DPR,fontSizeDev*0.014);
+      if(sw>t*2+1){
+        c.globalCompositeOperation='destination-out';
+        markPath(c,x,y,h);
+        c.lineWidth=sw-t*2;
+        c.stroke();
+        c.globalCompositeOperation='source-over';
+      }
     }
 
     function build(){
