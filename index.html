@@ -57,7 +57,6 @@
   .news-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none;animation:pulse 2s infinite}
   @media(max-width:560px){.news-btn{padding:0 12px}}
 
-  .wave{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;pointer-events:none;display:none}
   .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.02em}
   .mark{
     width:34px;height:34px;border-radius:4.5px;object-fit:contain;
@@ -241,6 +240,7 @@
   @media(max-width:560px){.news-head{padding:18px 18px 14px}.news-msg{padding:18px}.news-avatar{width:44px;height:44px}}
 
   .engine{justify-self:stretch;width:auto;max-width:none;border:1px solid rgba(122,170,255,.24);border-radius:11px;padding:30px;
+    transition:filter .19s ease,opacity .19s ease,transform .23s cubic-bezier(.2,.7,.2,1);
     background:rgba(18,26,40,.55);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(58,134,255,.35)}
@@ -270,6 +270,7 @@
   #engineRight.aiprompts .tick{color:#eef3fa}
   #engineRight.aiprompts .engine-side .btn{background:linear-gradient(120deg,#f4f8fc,#c2cee0);color:#061020;box-shadow:0 10px 30px -12px rgba(231,238,248,.6)}
   @media(min-width:901px){.engine.right{margin-left:0;margin-right:calc(-1 * min(240px, 32px + max(0px, (100vw - 1168px) / 2)))}}
+  .engine.swapping{filter:blur(12px);opacity:0;transform:scale(.985)}
   @media(max-width:900px){.engine.right{margin-right:0}}
   .engine .kick{margin-bottom:10px}
   .engine h3{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.025em;font-weight:820;margin-bottom:10px}
@@ -580,87 +581,33 @@
       }
       btn.setAttribute('aria-pressed', state!==0?'true':'false');
     }
-    var canvas=document.getElementById('wave');
-    var animating=false;
-    function swap(){ state=(state+1)%states.length; render(); }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var OUT=190, IN=230;
 
-    function runBurst(){
-      if(!canvas || !canvas.getContext || reduce){
+    function runSwap(){
+      btn.disabled=true;
+      if(reduce){
         swap();
         animating=false; btn.disabled=false;
         return;
       }
-      var ctx=canvas.getContext('2d');
-      var dpr=Math.min(window.devicePixelRatio||1,2);
-      var W=window.innerWidth, H=window.innerHeight;
-      canvas.width=Math.round(W*dpr);
-      canvas.height=Math.round(H*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      canvas.style.display='block';
-
-      var r=btn.getBoundingClientRect();
-      var ox=r.left+r.width/2, oy=r.top+r.height/2;
-      var R=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy));
-      var DUR=560, SWAP_AT=170;
-      var rings=[
-        {delay:0,   max:R*1.02, w:9},
-        {delay:70,  max:R*0.80, w:6},
-        {delay:145, max:R*0.58, w:4}
-      ];
-      var start=null, swapped=false;
-      function easeOut(t){ return 1-Math.pow(1-t,3); }
-
-      function draw(el){
-        ctx.clearRect(0,0,W,H);
-        var t=Math.min(1,el/DUR);
-        var glow=ctx.createRadialGradient(ox,oy,0,ox,oy,80+el*0.9);
-        glow.addColorStop(0,'rgba(244,248,252,'+(0.5*Math.pow(1-t,2)).toFixed(3)+')');
-        glow.addColorStop(0.55,'rgba(231,238,248,'+(0.14*Math.pow(1-t,2)).toFixed(3)+')');
-        glow.addColorStop(1,'rgba(231,238,248,0)');
-        ctx.fillStyle=glow;
-        ctx.fillRect(0,0,W,H);
-        for(var i=0;i<rings.length;i++){
-          var g=rings[i];
-          var rt=(el-g.delay)/(DUR-g.delay);
-          if(rt<=0) continue;
-          if(rt>1) rt=1;
-          var rad=easeOut(rt)*g.max;
-          var a=Math.pow(1-rt,1.7);
-          ctx.beginPath();
-          ctx.arc(ox,oy,rad,0,Math.PI*2);
-          ctx.strokeStyle='rgba(244,248,252,'+(a*0.9).toFixed(3)+')';
-          ctx.lineWidth=g.w*(1-rt)+0.6;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(ox,oy,Math.max(0,rad-14),0,Math.PI*2);
-          ctx.strokeStyle='rgba(244,248,252,'+(a*0.22).toFixed(3)+')';
-          ctx.lineWidth=1;
-          ctx.stroke();
-        }
-      }
-
-      function frame(now){
-        if(start===null) start=now;
-        var el=now-start;
-        draw(el);
-        if(!swapped && el>=SWAP_AT){ swapped=true; swap(); }
-        if(el<DUR){
-          requestAnimationFrame(frame);
-        } else {
-          ctx.clearRect(0,0,W,H);
-          canvas.style.display='none';
+      box.classList.add('swapping');
+      if(rbox) rbox.classList.add('swapping');
+      window.setTimeout(function(){
+        swap();
+        box.classList.remove('swapping');
+        if(rbox) rbox.classList.remove('swapping');
+        window.setTimeout(function(){
           animating=false; btn.disabled=false;
-        }
-      }
-      requestAnimationFrame(frame);
+        }, IN);
+      }, OUT);
     }
 
     btn.addEventListener('click', function(){
       if(animating) return;
       animating=true;
       btn.disabled=true;
-      runBurst();
+      runSwap();
     });
   })();
 
