@@ -89,14 +89,17 @@
   @keyframes revscroll{from{transform:translateX(0)}to{transform:translateX(var(--rev-shift,-340px))}}
   @media(max-width:560px){.revcarousel .revgrid.revflex .review,.revcarousel .revgrid.revtrack .review{width:min(84vw,320px)}}
   @media(prefers-reduced-motion:reduce){.revcarousel{-webkit-mask-image:none;mask-image:none}.revcarousel .revgrid.revtrack{animation:none;display:grid;width:auto}}
-  .review{--rev-r:20px;--rev-pad:7px;position:relative;border-radius:var(--rev-r);padding:var(--rev-pad);
-    background:#fff;display:flex;flex-direction:column;
-    transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s cubic-bezier(.2,.7,.2,1)}
-  .review:hover{transform:translateY(-4px);box-shadow:0 26px 54px -32px rgba(0,0,0,.9)}
+  .review{--rev-r:20px;position:relative;border-radius:var(--rev-r);padding:1px;
+    background:linear-gradient(160deg,rgba(244,248,252,.42),rgba(231,238,248,.12) 38%,rgba(255,255,255,.26));
+    display:flex;flex-direction:column;
+    transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s cubic-bezier(.2,.7,.2,1),background .28s}
+  .review:hover{transform:translateY(-4px);
+    background:linear-gradient(160deg,rgba(244,248,252,.72),rgba(231,238,248,.2) 38%,rgba(255,255,255,.5));
+    box-shadow:0 30px 60px -34px rgba(0,0,0,.95),0 0 34px -18px rgba(231,238,248,.35)}
   .review-in{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;
-    border-radius:calc(var(--rev-r) - var(--rev-pad));
-    background:linear-gradient(180deg,#070b11 0%,#030406 58%);
-    box-shadow:inset 0 1px 0 rgba(244,248,252,.035);
+    border-radius:calc(var(--rev-r) - 1px);
+    background:radial-gradient(120% 90% at 50% -18%,rgba(231,238,248,.07),transparent 60%),linear-gradient(180deg,#070b11 0%,#030406 58%);
+    box-shadow:inset 0 1px 0 rgba(244,248,252,.05);
     padding:26px 28px 22px}
   .review-in::before{content:"\201C";position:absolute;top:2px;right:18px;font-family:Georgia,"Times New Roman",serif;
     font-size:78px;line-height:1;color:rgba(231,238,248,.06);pointer-events:none}
