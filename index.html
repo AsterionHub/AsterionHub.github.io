@@ -125,7 +125,7 @@
   .wm-canvas{display:block;margin:0 auto}
   h1.watermark{letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,20px)}
   .wm-mark{display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .wm-mark img{display:block;width:clamp(38px,5.2vw,62px);height:auto;filter:drop-shadow(0 12px 26px rgba(0,0,0,.45))}
+  .wm-mark img{display:block;width:clamp(96px,11.5vw,168px);height:auto;filter:invert(1) brightness(1.12) drop-shadow(0 10px 24px rgba(0,0,0,.5))}
   h1.lens::before{content:"";position:absolute;left:50%;top:52%;width:min(700px,92vw);height:min(320px,54vh);
     transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;filter:blur(30px);
     background:radial-gradient(ellipse at center,rgba(238,243,250,.30),rgba(231,238,248,.13) 45%,transparent 72%)}
@@ -241,7 +241,7 @@
   @media(max-width:560px){.news-head{padding:18px 18px 14px}.news-msg{padding:18px}.news-avatar{width:44px;height:44px}}
 
   .engine{justify-self:stretch;width:auto;max-width:none;border:1px solid rgba(122,170,255,.24);border-radius:11px;padding:30px;
-    background:radial-gradient(520px circle at 0% 0%,rgba(58,134,255,.15),transparent 62%),rgba(20,32,52,.5);
+    background:rgba(18,26,40,.55);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(58,134,255,.35)}
   @media(min-width:901px){.engine{margin-left:calc(-1 * min(240px, 32px + max(0px, (100vw - 1168px) / 2)))}}
@@ -249,22 +249,22 @@
   .engine .kick::before{background:#3a86ff}
   .engine .tick{color:#3a86ff}
   .engine .engine-side .btn{background:linear-gradient(120deg,#5b9bff,#3a86ff);color:#061020;box-shadow:0 10px 30px -12px rgba(58,134,255,.8)}
-  #engineLeft{background:radial-gradient(520px circle at 0% 0%,rgba(201,214,230,.12),transparent 62%),rgba(26,31,40,.5);border-color:rgba(201,214,230,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
+  #engineLeft{background:rgba(24,28,35,.6);border-color:rgba(201,214,230,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
   #engineLeft .kick{color:#cdd8e6}
   #engineLeft .kick::before{background:#cdd8e6}
   #engineLeft .tick{color:#cdd8e6}
   #engineLeft .engine-side .btn{background:linear-gradient(120deg,#dbe4ef,#c2cfe0);color:#061020;box-shadow:0 10px 30px -12px rgba(201,214,230,.5)}
-  #engineLeft.leaked{background:radial-gradient(520px circle at 0% 0%,rgba(176,181,188,.10),transparent 62%),rgba(26,28,32,.5);border-color:rgba(176,181,188,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(176,181,188,.28)}
+  #engineLeft.leaked{background:rgba(24,26,30,.6);border-color:rgba(176,181,188,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(176,181,188,.28)}
   #engineLeft.leaked .kick{color:#c9ced6}
   #engineLeft.leaked .kick::before{background:#c9ced6}
   #engineLeft.leaked .tick{color:#c9ced6}
   #engineLeft.leaked .engine-side .btn{background:linear-gradient(120deg,#d7dbe1,#b9bec6);color:#0b0d10;box-shadow:0 10px 30px -12px rgba(176,181,188,.5)}
-  #engineRight{background:radial-gradient(520px circle at 100% 0%,rgba(201,214,230,.12),transparent 62%),rgba(26,31,40,.5);border-color:rgba(201,214,230,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
+  #engineRight{background:rgba(24,28,35,.6);border-color:rgba(201,214,230,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 44px -24px rgba(201,214,230,.30)}
   #engineRight .kick{color:#cdd8e6}
   #engineRight .kick::before{background:#cdd8e6}
   #engineRight .tick{color:#cdd8e6}
   #engineRight .engine-side .btn{background:linear-gradient(120deg,#dbe4ef,#c2cfe0);color:#061020;box-shadow:0 10px 30px -12px rgba(201,214,230,.5)}
-  #engineRight.aiprompts{background:radial-gradient(520px circle at 100% 0%,rgba(231,238,248,.13),transparent 62%),rgba(20,25,34,.5);border-color:rgba(231,238,248,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(231,238,248,.32)}
+  #engineRight.aiprompts{background:rgba(23,27,35,.6);border-color:rgba(231,238,248,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 44px -24px rgba(231,238,248,.32)}
   #engineRight.aiprompts .kick{color:#eef3fa}
   #engineRight.aiprompts .kick::before{background:#eef3fa}
   #engineRight.aiprompts .tick{color:#eef3fa}
