@@ -900,7 +900,7 @@
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var INK='#eef2f7', CYAN='#e7eef8', LIGHT='#f4f8fc', BLUE='#c2cee0';
     var WORD='OBER';
-    var MARK_W=120, MARK_H=150;
+    var MARK_RATIO=0.7185;
 
     var base=document.createElement('canvas'), bctx=base.getContext('2d');
     var bright=document.createElement('canvas'), rctx=bright.getContext('2d');
@@ -935,33 +935,27 @@
     }
 
     function markPath(c,x,y,h){
-      var s=h/MARK_H;
-      var l=x-MARK_W*s/2, t=y-h/2;
+      var s=h/1000;
+      var l=x-h*MARK_RATIO/2, t=y-h/2;
+      var sw=163*s, top=t+sw/2, stem=l+sw/2, bot=t+1000*s-sw/2;
+      var R=228*s, Cx=stem+R, cy=top+R, jy=top+2*R;
       c.beginPath();
-      c.moveTo(l, t);
-      c.lineTo(l+88*s, t);
-      c.lineTo(l+120*s, t+32*s);
-      c.lineTo(l+120*s, t+82*s);
-      c.lineTo(l+98*s, t+82*s);
-      c.lineTo(l+116*s, t+150*s);
-      c.lineTo(l+74*s, t+150*s);
-      c.lineTo(l+56*s, t+82*s);
-      c.lineTo(l+24*s, t+82*s);
-      c.lineTo(l+24*s, t+150*s);
-      c.lineTo(l, t+150*s);
-      c.closePath();
-      c.moveTo(l+24*s, t+18*s);
-      c.lineTo(l+80*s, t+18*s);
-      c.lineTo(l+102*s, t+40*s);
-      c.lineTo(l+102*s, t+66*s);
-      c.lineTo(l+24*s, t+66*s);
-      c.closePath();
+      c.moveTo(stem, bot);
+      c.lineTo(stem, top);
+      c.lineTo(Cx, top);
+      c.arc(Cx, cy, R, -Math.PI/2, Math.PI/2);
+      c.lineTo(stem, jy);
+      c.moveTo(Cx, jy);
+      c.lineTo(l+637*s, bot);
+      c.lineWidth=sw;
+      c.lineJoin='round';
+      c.lineCap='round';
     }
 
     function drawMark(c,x,y,h,f){
       markPath(c,x,y,h);
-      c.fillStyle=(f>1?'#f6f9fd':'#eef2f7');
-      c.fill('evenodd');
+      c.strokeStyle=(f>1?'#f3f7fd':'#e7ecf4');
+      c.stroke();
     }
 
     function build(){
@@ -987,7 +981,7 @@
       var oAsc=om.actualBoundingBoxAscent, oDesc=om.actualBoundingBoxDescent;
       var midOff=(isFinite(oAsc)&&isFinite(oDesc))?(oAsc-oDesc)/2:0;
       var markH=capH;
-      var markW=markH*MARK_W/MARK_H;
+      var markW=markH*MARK_RATIO;
       var gap=Math.max(lsDev,fontSizeDev*0.11);
       contentW=wText+markW+gap;
       var pad=Math.round(fontSizeDev*0.30);
