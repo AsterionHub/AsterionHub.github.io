@@ -63,20 +63,13 @@
     width:34px;height:34px;border-radius:4.5px;object-fit:contain;
     box-shadow:0 0 22px -4px rgba(231,238,248,.5);
   }
-  nav .logo{
-    gap:8px;padding:8px 16px 8px 11px;border:1px solid var(--line);border-radius:10px;
-    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));
-    font-size:14px;font-weight:750;letter-spacing:-.005em;color:var(--ink);
-    transition:transform .16s,border-color .16s,background .16s,box-shadow .16s,color .16s;
-  }
-  nav .logo svg{box-sizing:content-box;padding:5px;border-radius:7px;background:rgba(231,238,248,.09);stroke-width:2.1;transition:background .16s,transform .16s}
-  nav .logo:hover{transform:translateY(-1px);border-color:rgba(231,238,248,.34);color:var(--cyan);
-    background:linear-gradient(180deg,rgba(231,238,248,.09),rgba(231,238,248,.02));
-    box-shadow:0 8px 22px -14px rgba(231,238,248,.7)}
-  nav .logo:hover svg{background:rgba(231,238,248,.18);transform:translateY(-1px) rotate(-4deg)}
-  nav .logo:active{transform:translateY(0)}
+  nav .logo{display:flex;align-items:center;gap:9px;padding:8px 15px 8px 10px;border:1px solid rgba(231,238,248,.15);border-radius:12px 16px 11px 15px;background:transparent;font-size:14px;font-weight:750;letter-spacing:-.005em;color:var(--ink,#eef2f7);transform:rotate(-.55deg);transition:transform .16s,border-color .16s,background .16s,box-shadow .16s,color .16s}
+  nav .logo svg{box-sizing:border-box;padding:0;border:0;border-radius:0;background:none;stroke-width:2.1;transform:rotate(-3deg);transition:transform .16s}
+  nav .logo:hover{transform:rotate(0deg) translateY(-1px);border-color:rgba(231,238,248,.30);background:rgba(231,238,248,.04);box-shadow:0 10px 24px -20px rgba(0,0,0,.9)}
+  nav .logo:hover svg{background:none;transform:translateY(-1px) rotate(4deg)}
+  nav .logo:active{transform:rotate(-.2deg) scale(.99)}
   nav .logo:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-  @media(max-width:560px){nav .logo{padding:7px 13px 7px 9px;font-size:13.5px;gap:7px}}
+  @media(max-width:560px){nav .logo{padding:7px 12px 7px 9px;font-size:13.5px;gap:8px}}
   .nl{display:flex;gap:30px;font-size:14px;color:var(--muted)}
   .nl a:hover{color:var(--ink)}
   .btn{display:inline-flex;align-items:center;gap:9px;border-radius:500px;font-weight:650;font-size:14px;font-family:inherit;cursor:pointer;transition:transform .16s,opacity .16s,box-shadow .16s}
@@ -130,7 +123,9 @@
   h1 .grad .ch{background-image:linear-gradient(105deg,var(--cyan) 0%,#f4f8fc 55%,#c2cee0 100%);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
   h1.lens{position:relative;z-index:1}
   .wm-canvas{display:block;margin:0 auto}
-  h1.watermark{letter-spacing:.09em}
+  h1.watermark{letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,20px)}
+  .wm-mark{display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .wm-mark img{display:block;width:clamp(38px,5.2vw,62px);height:auto;filter:drop-shadow(0 12px 26px rgba(0,0,0,.45))}
   h1.lens::before{content:"";position:absolute;left:50%;top:52%;width:min(700px,92vw);height:min(320px,54vh);
     transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-1;filter:blur(30px);
     background:radial-gradient(ellipse at center,rgba(238,243,250,.30),rgba(231,238,248,.13) 45%,transparent 72%)}
@@ -328,7 +323,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.92em;height:.92em;flex:none;transform:translateY(-.03em)"><path d="M3.6 11.3 11.5 4.4a.7.7 0 0 1 .9 0l8 6.9"/><path d="M5.3 9.9v8.4a2.1 2.1 0 0 0 2.1 2.1h9.2a2.1 2.1 0 0 0 2.1-2.1V9.9"/><path d="M9.7 20.4V16a2.3 2.3 0 0 1 4.6 0v4.4"/><path d="M16.4 6.6V4.3"/><path d="M7.9 12.7h1.5"/><circle cx="13.2" cy="17.5" r=".45" fill="currentColor" stroke="none"/></svg> Home</a>
+      <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.92em;height:.92em;flex:none;transform:translateY(-.03em)"><path d="M3.6 11.3 11.5 4.4a.7.7 0 0 1 .9 0l8 6.9"/><path d="M5.3 9.9v8.4a2.1 2.1 0 0 0 2.1 2.1h9.2a2.1 2.1 0 0 0 2.1-2.1V9.9"/><path d="M9.7 20.4V16a2.3 2.3 0 0 1 4.6 0v4.4"/><path d="M16.4 6.6V4.3"/><path d="M7.9 12.7h1.5"/><circle cx="13.2" cy="17.5" r=".45" fill="currentColor" stroke="none"/></svg> Dashboard</a>
       <div class="nl">
         <a href="info.html">Info</a>
         <a href="reviews.html">Reviews</a>
@@ -368,7 +363,10 @@
           <span><b id="ratingScore">5</b> stars total</span>
           <span class="rc" id="ratingCount">(1 review)</span>
         </a>
-        <h1 class="lens watermark" aria-label="Asterion"><canvas class="wm-canvas" aria-hidden="true"></canvas></h1>
+        <h1 class="lens watermark" aria-label="Asterion">
+          <span class="wm-mark" aria-hidden="true"><img src="audio/gggg.png" alt="" onerror="this.parentNode.hidden=true"></span>
+          <canvas class="wm-canvas" aria-hidden="true"></canvas>
+        </h1>
         <button class="morebtn" id="moreBtn" type="button" aria-pressed="false">More software</button>
       </div>
       <div class="engine right rust reveal" id="engineRight">
@@ -941,8 +939,13 @@
       setFont(c);
       c.lineJoin='round';
       c.lineCap='round';
-      c.lineWidth=Math.max(DPR,fontSizeDev*0.014);
-      c.strokeStyle=(f>1?'#f3f7fd':'#e7ecf4');
+      c.lineWidth=Math.max(DPR,fontSizeDev*0.006);
+      var g=c.createLinearGradient(0,y-fontSizeDev*0.52,0,y+fontSizeDev*0.52);
+      if(f>1){ g.addColorStop(0,'#ffffff'); g.addColorStop(.55,'#f4f8fc'); g.addColorStop(1,'#cdd8e6'); }
+      else { g.addColorStop(0,'#f6f9fd'); g.addColorStop(.55,'#e8edf5'); g.addColorStop(1,'#b6c3d5'); }
+      c.fillStyle=g;
+      c.strokeStyle=(f>1?'rgba(243,247,253,.85)':'rgba(231,236,244,.5)');
+      c.fillText(text,x,y);
       c.strokeText(text,x,y);
     }
 

@@ -43,13 +43,17 @@
 
   .pagehead{padding:72px 0 44px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   .glow{position:absolute;top:-200px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(231,238,248,.16),rgba(194,206,224,.08) 50%,transparent 70%);filter:blur(30px);pointer-events:none}
-  .pagehead .wrap{position:relative;z-index:1}
+  .pagehead .wrap{position:relative;z-index:1;text-align:center}
+  .pagehead .kick{justify-content:center}
+  .pagehead .kick::after{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block}
   .kick{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:10px}
   .kick::before{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block}
   h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;line-height:1.02;font-weight:850}
   .pagehead p{color:var(--muted);font-size:16.5px;margin-top:18px;max-width:54ch}
 
   .body{padding-top:48px;padding-bottom:40px}
+  .feedback-actions{display:flex;justify-content:center;margin-bottom:42px}
+  .feedback-actions .btn{font-size:13.5px;padding:10px 20px;border-radius:10px}
 
   .summary{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;
     border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;
@@ -84,11 +88,12 @@
   @keyframes revscroll{from{transform:translateX(0)}to{transform:translateX(var(--rev-shift,-340px))}}
   @media(max-width:560px){.revcarousel .revgrid.revflex .review,.revcarousel .revgrid.revtrack .review{width:min(84vw,320px)}}
   @media(prefers-reduced-motion:reduce){.revcarousel{-webkit-mask-image:none;mask-image:none}.revcarousel .revgrid.revtrack{animation:none;display:grid;width:auto}}
-  .review{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;padding:24px 26px 20px;
-    background:linear-gradient(180deg,var(--panel-2),var(--panel));display:flex;flex-direction:column;
-    transition:border-color .18s,transform .18s,box-shadow .18s}
-  .review:hover{border-color:#2b3648;transform:translateY(-2px);box-shadow:0 20px 46px -34px rgba(0,0,0,.95)}
-  .review::before{content:"\201C";position:absolute;top:2px;right:18px;font-family:Georgia,"Times New Roman",serif;
+  .review{--rev-r:18px;--rev-pad:7px;position:relative;border-radius:var(--rev-r);padding:var(--rev-pad);
+    background:#fff;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+  .review:hover{transform:translateY(-2px);box-shadow:0 22px 48px -32px rgba(0,0,0,.95)}
+  .review-in{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;
+    border-radius:calc(var(--rev-r) - var(--rev-pad));background:#030406;padding:24px 26px 20px}
+  .review-in::before{content:"\201C";position:absolute;top:2px;right:18px;font-family:Georgia,"Times New Roman",serif;
     font-size:74px;line-height:1;color:rgba(231,238,248,.055);pointer-events:none}
   .review .who{display:flex;align-items:center;gap:13px;margin-bottom:15px;position:relative}
   .review .avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
@@ -163,7 +168,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.92em;height:.92em;flex:none;transform:translateY(-.03em)"><path d="M3.6 11.3 11.5 4.4a.7.7 0 0 1 .9 0l8 6.9"/><path d="M5.3 9.9v8.4a2.1 2.1 0 0 0 2.1 2.1h9.2a2.1 2.1 0 0 0 2.1-2.1V9.9"/><path d="M9.7 20.4V16a2.3 2.3 0 0 1 4.6 0v4.4"/><path d="M16.4 6.6V4.3"/><path d="M7.9 12.7h1.5"/><circle cx="13.2" cy="17.5" r=".45" fill="currentColor" stroke="none"/></svg> Home</a>
+      <a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:.92em;height:.92em;flex:none;transform:translateY(-.03em)"><path d="M3.6 11.3 11.5 4.4a.7.7 0 0 1 .9 0l8 6.9"/><path d="M5.3 9.9v8.4a2.1 2.1 0 0 0 2.1 2.1h9.2a2.1 2.1 0 0 0 2.1-2.1V9.9"/><path d="M9.7 20.4V16a2.3 2.3 0 0 1 4.6 0v4.4"/><path d="M16.4 6.6V4.3"/><path d="M7.9 12.7h1.5"/><circle cx="13.2" cy="17.5" r=".45" fill="currentColor" stroke="none"/></svg> Dashboard</a>
       <div class="nl">
         <a href="info.html">Info</a>
         <a class="active" href="reviews.html">Reviews</a>
@@ -182,51 +187,34 @@
     <div class="glow"></div>
     <div class="wrap">
       <p class="kick">Reviews</p>
-      <h1>What people say.</h1>
-      <p>Real words from the people who use what we build. Add yours below.</p>
+      <h1>Live Feedback.</h1>
     </div>
   </section>
 
   <div class="wrap body">
-    <div class="summary" id="summary">
-      <div class="sum-score">
-        <div class="sum-num" id="sumAvg">5.0</div>
-        <div class="sum-stars" id="sumStars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="sum-count" id="sumCount">1 review</div>
-      </div>
-      <div class="sum-dist" aria-hidden="true">
-        <div class="dist-row"><span>5</span><div class="dist-track"><div class="dist-fill" data-star="5" style="width:100%"></div></div><span class="dist-num" data-star="5">1</span></div>
-        <div class="dist-row"><span>4</span><div class="dist-track"><div class="dist-fill" data-star="4"></div></div><span class="dist-num" data-star="4">0</span></div>
-        <div class="dist-row"><span>3</span><div class="dist-track"><div class="dist-fill" data-star="3"></div></div><span class="dist-num" data-star="3">0</span></div>
-        <div class="dist-row"><span>2</span><div class="dist-track"><div class="dist-fill" data-star="2"></div></div><span class="dist-num" data-star="2">0</span></div>
-        <div class="dist-row"><span>1</span><div class="dist-track"><div class="dist-fill" data-star="1"></div></div><span class="dist-num" data-star="1">0</span></div>
-      </div>
-      <div class="sum-actions">
-        <button class="refresh" id="refreshBtn" type="button">Refresh</button>
-        <button class="btn btn-p" id="addReviewBtn" type="button">+ Add review</button>
-      </div>
+    <div class="feedback-actions">
+      <button class="btn btn-p" id="addReviewBtn" type="button">+ Add review</button>
     </div>
 
     <div class="revbar">
-      <div>
-        <h2>All reviews <span class="revcount" id="revCount">1</span></h2>
-        <p class="revsub">Every review is public — posted as a GitHub issue, visible to everyone.</p>
-      </div>
+      <h2>Reviews</h2>
     </div>
 
     <div class="revcarousel" id="revCarousel">
     <div class="revgrid" id="reviewList">
       <div class="review" data-stars="5">
-        <div class="who">
-          <img class="avatar" src="team-neutronic.webp" alt="Carosel profile picture">
-          <div>
-            <div class="name">Carosel</div>
-            <div class="role">Developer</div>
+        <div class="review-in">
+          <div class="who">
+            <img class="avatar" src="team-neutronic.webp" alt="Carosel profile picture">
+            <div>
+              <div class="name">Carosel</div>
+              <div class="role">Developer</div>
+            </div>
           </div>
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <q>Absolutely Epic Scripts And Software!</q>
+          <div class="meta"><span>Founder</span><span class="score">5 / 5</span></div>
         </div>
-        <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <q>Absolutely Epic Scripts And Software!</q>
-        <div class="meta"><span>Founder</span><span class="score">5 / 5</span></div>
       </div>
     </div>
     </div>
@@ -622,10 +610,13 @@
     meta.appendChild(date);
     meta.appendChild(score);
 
-    card.appendChild(who);
-    card.appendChild(st);
-    card.appendChild(q);
-    card.appendChild(meta);
+    var inner = document.createElement('div');
+    inner.className = 'review-in';
+    inner.appendChild(who);
+    inner.appendChild(st);
+    inner.appendChild(q);
+    inner.appendChild(meta);
+    card.appendChild(inner);
     return card;
   }
 
@@ -680,7 +671,7 @@
   function render(reviews){
     Array.prototype.forEach.call(listEl.querySelectorAll('[data-user],[data-clone]'), function(el){ el.remove(); });
     reviews.forEach(function(r){ listEl.appendChild(makeCard(r)); });
-    countEl.textContent = String(reviews.length + 1);
+    if (countEl) countEl.textContent = String(reviews.length + 1);
     updateSummary();
     setupCarousel();
     statusEl.hidden = true;
@@ -755,7 +746,8 @@
     }
   }
 
-  document.getElementById('refreshBtn').addEventListener('click', function(){ loadReviews(true); });
+  var refreshBtn = document.getElementById('refreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', function(){ loadReviews(true); });
   updateSummary();
   setupCarousel();
   loadReviews(false);
