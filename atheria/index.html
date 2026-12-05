@@ -267,7 +267,12 @@
   .settings.is-closing .settings-card{animation:settingsCardOut .17s ease both}
   .settings-back{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
   .settings-card{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;background:#1d1d1d;
-    border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);padding:26px}
+    border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);padding:26px;
+    scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
+  .settings-card::-webkit-scrollbar{width:10px}
+  .settings-card::-webkit-scrollbar-track{background:transparent}
+  .settings-card::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:10px;border:3px solid #1d1d1d}
+  .settings-card::-webkit-scrollbar-thumb:hover{background:#4a4a4a}
   .settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
   .settings-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
   .settings-sub{font-size:12px;color:var(--dim);margin-top:4px}
@@ -466,7 +471,9 @@
   html[data-theme="light"] .sendbtn{background:var(--send-bg);color:var(--send-ink)}
   html[data-theme="light"] .sendbtn:disabled{background:#d9d9d3;color:#98988f}
   html[data-theme="light"] .settings-back{background:rgba(0,0,0,.34)}
-  html[data-theme="light"] .settings-card{background:#fff;border-color:#dedeD9;box-shadow:0 40px 90px -30px rgba(0,0,0,.35)}
+  html[data-theme="light"] .settings-card{background:#fff;border-color:#dedeD9;box-shadow:0 40px 90px -30px rgba(0,0,0,.35);scrollbar-color:#cfcfc9 transparent}
+  html[data-theme="light"] .settings-card::-webkit-scrollbar-thumb{background:#cfcfc9;border-color:#fff}
+  html[data-theme="light"] .settings-card::-webkit-scrollbar-thumb:hover{background:#b8b8b2}
   html[data-theme="light"] .xbtn{color:#777}
   html[data-theme="light"] .xbtn:hover{background:#eee;color:#000}
   html[data-theme="light"] .warn{background:rgba(138,90,0,.07);border-color:rgba(138,90,0,.25);color:#7a5510}
