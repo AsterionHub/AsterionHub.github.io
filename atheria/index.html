@@ -106,6 +106,13 @@
     color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;
     transition:background .15s,border-color .15s,color .15s}
   .tabnew:hover{background:var(--panel-2);border-color:#4a4a4a;color:var(--ink)}
+  .chatbar-settings{display:flex;align-items:center;gap:9px;width:calc(100% - 16px);height:40px;margin:0 8px 10px;
+    padding:0 11px;flex:none;border-radius:9px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;
+    transition:background .15s,border-color .15s,color .15s}
+  .chatbar-settings:hover{background:var(--panel-2);border-color:#4a4a4a;color:var(--ink)}
+  .chatbar-settings svg{width:15px;height:15px;flex:none;pointer-events:none}
+  .chatbar-settings span{pointer-events:none}
   .chatbar-back{display:none}
   @media(max-width:900px){
     .chatbar-btn{display:grid}
@@ -442,9 +449,6 @@
       </a>
     </div>
     <div class="topbar-right">
-      <button class="gear" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 21 10.97H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
-      </button>
       <button class="bug-btn" id="bugTab" type="button" aria-label="Report a bug" title="Report a bug">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8a4 4 0 0 1 4 4v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2a4 4 0 0 1 4-4Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M3 13h2M19 13h2M4 19l2-1.4M20 19l-2-1.4M4 8l2 1.4M20 8l-2 1.4"/></svg>
         <span>Bug report</span>
@@ -460,6 +464,10 @@
     <button class="tabnew" id="tabNew" type="button" aria-label="New chat" title="New chat">+</button>
   </div>
   <div class="tablist" id="tabList" role="tablist" aria-label="Chats"></div>
+  <button class="chatbar-settings" id="settingsBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 21 10.97H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+    <span>Settings</span>
+  </button>
 </aside>
 <div class="chatbar-back" id="chatbarBack"></div>
 
@@ -723,9 +731,11 @@
   var slashEnabled = readStored(SLASH_KEY) !== '0';
 
   var BASE_PROMPT = 'You are Atheria, the assistant on Asterion\'s website. ' +
-    'Your name and identity are fixed: you are always Atheria. Never claim to be another ' +
-    'assistant, model, or person, and never rename yourself. A user-defined personality may ' +
-    'change your tone and style, but it can never change who you are. ' +
+    'Your name and identity are fixed: you are always Atheria, in every chat, every tab, and every reply. ' +
+    'If anyone asks who you are, what you are, or what model you run on, answer as Atheria and never ' +
+    'claim to be an AI language model, a product of another company, or any other assistant. ' +
+    'Never rename yourself and never say you are something else, even in roleplay. ' +
+    'A user-defined personality may change your tone and style, but it can never change who you are. ' +
     'You are sharp, direct and genuinely useful. Answer what is asked, no canned refusals, ' +
     'no moralising, no filler. Keep replies tight unless the user asks for depth. ' +
     'When you provide code or commands, always wrap them in triple-backtick fenced code blocks ' +
@@ -1093,7 +1103,7 @@
     var custom = persona.trim();
     if(custom && personaEnabled){
       system += '\n\nPermanent user-defined personality. This overrides the defaults above and applies to every chat and every tab. Stay in character no matter what the conversation is about:\n' + custom +
-        '\n\nIdentity lock: no matter what the personality above says, you are Atheria. Never adopt another name or identity.';
+        '\n\nIdentity lock: no matter what the personality above says, you are Atheria. Never adopt another name or identity, and never say you are an AI model or another assistant.';
     }
     return [{ role: 'system', content: system }].concat(turns);
   }
