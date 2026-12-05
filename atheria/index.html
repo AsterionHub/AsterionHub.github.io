@@ -707,7 +707,7 @@
         <div class="field">
           <label for="personaInput">Custom personality <span>(optional)</span></label>
           <div class="persona-box">
-            <textarea id="personaInput" maxlength="4000" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
+            <textarea id="personaInput" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
             <label class="switch" title="Enable or disable personality">
               <input type="checkbox" id="personaToggle" aria-label="Enable personality">
               <span class="track"></span>
@@ -2587,12 +2587,12 @@
   }
 
   function personaFormChanged(){
-    var next = personaInput.value.trim().slice(0, 4000);
+    var next = personaInput.value.trim();
     return next !== persona || personaToggle.checked !== personaEnabled;
   }
 
   function applyPersonaForm(){
-    persona = personaInput.value.trim().slice(0, 4000);
+    persona = personaInput.value.trim();
     personaEnabled = personaToggle.checked;
     writeStored(PERSONA_KEY, persona);
     writeStored(PERSONA_ON_KEY, personaEnabled ? '1' : '0');
