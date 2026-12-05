@@ -247,6 +247,9 @@
     color:#eee;padding:10px 11px;font-size:13px;line-height:1.55;outline:none;width:100%;transition:border-color .15s}
   .field textarea:focus{border-color:#5a5a5a}
   .field textarea::placeholder{color:#6f6f6f}
+  .persona-box{position:relative}
+  .persona-box textarea{padding-bottom:42px}
+  .persona-box .switch{position:absolute;right:10px;bottom:10px;z-index:2}
   .hint{font-size:11px;color:#7a7a7a;line-height:1.45}
   .keyrow{display:flex;gap:8px}
   .keyrow input{flex:1;min-width:0}
@@ -582,7 +585,13 @@
     </div>
     <div class="field">
       <label for="personaInput">Personality <span>(optional)</span></label>
-      <textarea id="personaInput" maxlength="4000" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
+      <div class="persona-box">
+        <textarea id="personaInput" maxlength="4000" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
+        <label class="switch" title="Enable or disable personality">
+          <input type="checkbox" id="personaToggle" aria-label="Enable personality">
+          <span class="track"></span>
+        </label>
+      </div>
       <span class="hint">Saved to this browser and sent as a system instruction in every chat, in every tab.</span>
     </div>
     <div class="field">
@@ -631,6 +640,7 @@
   var THEME_KEY = 'atheria_theme_v1';
   var SLASH_KEY = 'atheria_slash_v1';
   var PERSONA_KEY = 'atheria_persona_v1';
+  var PERSONA_ON_KEY = 'atheria_persona_on_v1';
   var SIDE_KEY = 'atheria_side_v1';
   var MAX_FILE_CHARS = 12000;
   var MAX_IMAGES = 4;
@@ -667,6 +677,7 @@
   var workspace = document.getElementById('workspace');
   var sideClose = document.getElementById('sideClose');
   var personaInput = document.getElementById('personaInput');
+  var personaToggle = document.getElementById('personaToggle');
   var copyDebugBtn = document.getElementById('copyDebug');
   var clearStatsBtn = document.getElementById('clearStats');
   var debugLogEl = document.getElementById('debugLog');
@@ -718,6 +729,7 @@
   var slashIndex = 0;
   var fadeTimer = null;
   var persona = readStored(PERSONA_KEY) || '';
+  var personaEnabled = readStored(PERSONA_ON_KEY) !== '0';
   var sideOpen = readStored(SIDE_KEY) === null ? window.innerWidth >= 1100 : readStored(SIDE_KEY) !== '0';
   var bootAt = Date.now();
   var stats = {
@@ -885,7 +897,7 @@
     setStat('stMode', keyMode ? ('Key \u00b7 ' + provider.label) : 'Free');
     setStat('stModel', model);
     setStat('stEndpoint', hostOf(endpoint));
-    setStat('stPersona', persona.trim() ? (persona.trim().length + ' chars') : 'Default');
+    setStat('stPersona', !personaEnabled ? 'Off' : (persona.trim() ? (persona.trim().length + ' chars') : 'Default'));
     setStat('stUptime', formatUptime());
     setStat('stRequests', String(stats.requests));
     setStat('stOk', String(stats.ok));
@@ -913,6 +925,7 @@
       mode: isKeyMode() ? config.provider : 'free',
       model: isKeyMode() ? (config.model || PROVIDERS[config.provider].model) : FREE_MODEL,
       persona_chars: persona.trim().length,
+      persona_enabled: personaEnabled,
       persona: persona.trim(),
       stats: stats,
       active: activeSession ? {
@@ -1075,7 +1088,7 @@
     });
     var system = BASE_PROMPT;
     var custom = persona.trim();
-    if(custom){
+    if(custom && personaEnabled){
       system += '\n\nPermanent user-defined personality. This overrides the defaults above and applies to every chat and every tab. Stay in character no matter what the conversation is about:\n' + custom;
     }
     return [{ role: 'system', content: system }].concat(turns);
@@ -1977,6 +1990,7 @@
     modelInput.value = config.model || '';
     baseInput.value = config.base || '';
     personaInput.value = persona || '';
+    personaToggle.checked = personaEnabled;
     settingsErr.hidden = true;
     themeToggle.checked = theme === 'light';
     slashToggle.checked = slashEnabled;
@@ -2164,6 +2178,13 @@
     setTheme(themeToggle.checked ? 'light' : 'dark', true);
   });
 
+  personaToggle.addEventListener('change', function(){
+    personaEnabled = personaToggle.checked;
+    writeStored(PERSONA_ON_KEY, personaEnabled ? '1' : '0');
+    debugEvent('personality ' + (personaEnabled ? 'on' : 'off'));
+    renderStats();
+  });
+
   slashToggle.addEventListener('change', function(){
     setSlashEnabled(slashToggle.checked);
   });
@@ -2207,8 +2228,10 @@
       config = { provider: provider, key: key, model: model, base: base };
     }
     persona = personaInput.value.trim().slice(0, 4000);
+    personaEnabled = personaToggle.checked;
     writeStored(PERSONA_KEY, persona);
-    debugEvent('personality saved \u00b7 ' + persona.length + ' chars');
+    writeStored(PERSONA_ON_KEY, personaEnabled ? '1' : '0');
+    debugEvent('personality saved \u00b7 ' + persona.length + ' chars \u00b7 ' + (personaEnabled ? 'on' : 'off'));
     saveConfig();
     closeSettings();
     updateControls();
