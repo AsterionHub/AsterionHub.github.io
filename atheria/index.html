@@ -644,7 +644,7 @@
     <div class="pref-row">
       <div class="pref-text">
         <span class="pref-title">Slash commands</span>
-        <span class="pref-desc">Show hints when you type /.</span>
+        <span class="pref-desc">Enable slash commands and hints.</span>
       </div>
       <label class="switch">
         <input type="checkbox" id="slashToggle">
@@ -1863,8 +1863,7 @@
     });
   }
 
-  function commandFromText(text){
-    if(!slashEnabled) return null;
+  function findCommand(text){
     var trimmed = text.trim();
     if(trimmed.charAt(0) !== '/') return null;
     var name = trimmed.slice(1).toLowerCase();
@@ -1872,6 +1871,16 @@
       if(COMMANDS[i].name === name) return COMMANDS[i];
     }
     return null;
+  }
+
+  function commandFromText(text){
+    if(!slashEnabled) return null;
+    return findCommand(text);
+  }
+
+  function flashSlashDisabled(){
+    quotaNote.textContent = 'Slash commands are off \u2014 enable them in Settings.';
+    setTimeout(updateControls, 2400);
   }
 
   function helpText(){
@@ -1911,6 +1920,11 @@
   }
 
   function executeCommand(command, rawText){
+    if(!slashEnabled){
+      hideSlash();
+      flashSlashDisabled();
+      return;
+    }
     hideSlash();
     if(command.name === 'clear'){
       input.value = '';
@@ -1941,8 +1955,12 @@
     var text = input.value.trim();
     if(pending) return;
 
-    var command = commandFromText(text);
+    var command = findCommand(text);
     if(command){
+      if(!slashEnabled){
+        flashSlashDisabled();
+        return;
+      }
       executeCommand(command, text);
       return;
     }
