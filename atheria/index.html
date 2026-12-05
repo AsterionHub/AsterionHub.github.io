@@ -189,6 +189,17 @@
   @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
   .ai-text{font-size:15px;line-height:1.8;color:#ededed;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
   .ai-text:empty{display:none}
+  .think-box{margin:0 0 14px;padding:1px 0 1px 14px;border-left:2px solid #3a3a3a}
+  .think-head{display:flex;align-items:center;gap:7px;padding:2px 0;border:0;background:transparent;
+    color:var(--muted);font-size:12.5px;font-weight:550;cursor:pointer;text-align:left}
+  .think-head:hover{color:var(--ink)}
+  .think-head svg{width:14px;height:14px;flex:none;transition:transform .15s}
+  .think-box.collapsed .think-head svg.chev{transform:rotate(-90deg)}
+  .think-box.streaming .think-head span::after{content:"";display:inline-block;width:5px;height:5px;
+    margin-left:7px;border-radius:50%;background:#8a8a8a;vertical-align:middle;animation:blink 1.1s infinite}
+  .think-body{margin-top:5px;white-space:pre-wrap;word-break:break-word;color:var(--muted);
+    font-size:13px;line-height:1.65;max-height:280px;overflow:auto}
+  .think-box.collapsed .think-body{display:none}
 
   .ai-actions{display:flex;align-items:center;gap:2px;margin-top:12px;padding-bottom:16px}
   .turn.ai.done .ai-actions{border-bottom:1px solid var(--line-soft)}
@@ -222,10 +233,14 @@
   .composer textarea::placeholder{color:#8b8b8b}
   .composer-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .tools{display:flex;align-items:center;gap:7px;min-width:0}
+  .right-tools{display:flex;align-items:center;gap:7px}
   .iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid #3c3c3c;background:transparent;
     display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s;color:#d6d6d6}
   .iconbtn:hover{background:#2d2d2d;border-color:#4a4a4a;color:#fff}
   .iconbtn svg{width:17px;height:17px;display:block;pointer-events:none}
+  .iconbtn.active{background:#26382d;border-color:#4b7d5e;color:#9de7b6}
+  .iconbtn.active:hover{background:#2e4437;border-color:#5a916e;color:#b6f4ca}
+  .iconbtn:disabled{opacity:.45;cursor:default}
   .sendbtn{width:34px;height:34px;flex:none;border-radius:50%;border:0;background:#f2f2f2;color:#171717;
     display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .1s}
   .sendbtn svg{width:17px;height:17px;display:block;pointer-events:none}
@@ -415,6 +430,10 @@
   html[data-theme="light"] .thread::-webkit-scrollbar-thumb{background:#cfcfc9}
   html[data-theme="light"] .empty h1{color:#161616}
   html[data-theme="light"] .ai-text{color:#222}
+  html[data-theme="light"] .think-box{border-left-color:#d8d5cb}
+  html[data-theme="light"] .think-head{color:#6a665d}
+  html[data-theme="light"] .think-head:hover{color:#1c1a16}
+  html[data-theme="light"] .think-body{color:#6a665d}
   html[data-theme="light"] .act{color:#555}
   html[data-theme="light"] .act:hover{background:#ececea;color:#111}
   html[data-theme="light"] .bubble-files{color:#555}
@@ -428,6 +447,8 @@
   html[data-theme="light"] .attach-chip button:hover{background:#c4c4bd;color:#111}
   html[data-theme="light"] .iconbtn{border-color:#d8d8d3;color:#444}
   html[data-theme="light"] .iconbtn:hover{background:#ececea;border-color:#c6c6c0;color:#111}
+  html[data-theme="light"] .iconbtn.active{background:#e2f3e7;border-color:#7cba93;color:#20633a}
+  html[data-theme="light"] .iconbtn.active:hover{background:#d5eddd;border-color:#5ea379;color:#164b2b}
   html[data-theme="light"] .sendbtn{background:var(--send-bg);color:var(--send-ink)}
   html[data-theme="light"] .sendbtn:disabled{background:#d9d9d3;color:#98988f}
   html[data-theme="light"] .settings-back{background:rgba(0,0,0,.34)}
@@ -467,6 +488,10 @@
   html[data-theme="light"] .ai-status{color:#6a665d}
   html[data-theme="light"] .ai-status.thinking::after{background:#8a867b}
   html[data-theme="light"] .ai-text{color:#26241f}
+  html[data-theme="light"] .think-box{border-left-color:#ddd9cd}
+  html[data-theme="light"] .think-head{color:#777267}
+  html[data-theme="light"] .think-head:hover{color:#1b1914}
+  html[data-theme="light"] .think-body{color:#6f6a5f}
   html[data-theme="light"] .user-bubble{background:#e8e5db;color:#23211c;box-shadow:inset 0 0 0 1px rgba(30,25,15,.035)}
   html[data-theme="light"] .act{color:#6a665d}
   html[data-theme="light"] .act:hover{background:#e8e5dd;color:#1a1814}
@@ -482,6 +507,8 @@
   html[data-theme="light"] .attach-chip button:hover{background:#c7c3b8;color:#17150f}
   html[data-theme="light"] .iconbtn{border-color:#d7d4ca;color:#4e4a42}
   html[data-theme="light"] .iconbtn:hover{background:#efede6;border-color:#c4c0b5;color:#14120e}
+  html[data-theme="light"] .iconbtn.active{background:#e1efe4;border-color:#7fb394;color:#215f3a}
+  html[data-theme="light"] .iconbtn.active:hover{background:#d4e9da;border-color:#609b78;color:#17482b}
   html[data-theme="light"] .sendbtn{background:#1f1d18;color:#fff}
   html[data-theme="light"] .sendbtn:hover:not(:disabled){background:#000}
   html[data-theme="light"] .sendbtn:disabled{background:#d8d5cb;color:#969187}
@@ -556,10 +583,18 @@
             <button class="iconbtn" id="attachBtn" type="button" aria-label="Attach files" title="Attach images or text files">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
             </button>
+            <button class="iconbtn" id="thinkBtn" type="button" aria-label="Show thinking" aria-pressed="false" title="Show the AI's thinking">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.6A3 3 0 0 0 7 19a3 3 0 0 0 2.5-1.3V4.5Z"/><path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.6A3 3 0 0 1 17 19a3 3 0 0 1-2.5-1.3V4.5Z"/><path d="M9.5 4.5A2.5 2.5 0 0 1 12 7a2.5 2.5 0 0 1 2.5-2.5"/></svg>
+            </button>
           </div>
-          <button class="sendbtn" id="sendBtn" type="submit" aria-label="Send message" title="Send" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-          </button>
+          <div class="right-tools">
+            <button class="iconbtn" id="searchBtn" type="button" aria-label="Search the web" aria-pressed="false" title="Search the web">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button class="sendbtn" id="sendBtn" type="submit" aria-label="Send message" title="Send" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+            </button>
+          </div>
         </div>
       </form>
       <div class="statusline">
@@ -694,6 +729,8 @@
   var CONFIG_KEY = 'atheria_config_v1';
   var THEME_KEY = 'atheria_theme_v1';
   var SLASH_KEY = 'atheria_slash_v1';
+  var SEARCH_KEY = 'atheria_search_v1';
+  var THINK_KEY = 'atheria_think_v1';
   var PERSONA_KEY = 'atheria_persona_v1';
   var PERSONA_ON_KEY = 'atheria_persona_on_v1';
   var TABS_KEY = 'atheria_tabs_v1';
@@ -764,6 +801,8 @@
   var bugOk = document.getElementById('bugOk');
   var bugSend = document.getElementById('bugSend');
   var clearAllBtn = document.getElementById('clearAll');
+  var searchBtn = document.getElementById('searchBtn');
+  var thinkBtn = document.getElementById('thinkBtn');
   var tabList = document.getElementById('tabList');
   var tabNew = document.getElementById('tabNew');
   if(!thread || !threadIn || !form || !input || !sendBtn || !quotaNote) return;
@@ -789,6 +828,8 @@
 
   var theme = readStored(THEME_KEY) === 'light' ? 'light' : 'dark';
   var slashEnabled = readStored(SLASH_KEY) !== '0';
+  var searchEnabled = readStored(SEARCH_KEY) === '1';
+  var thinkEnabled = readStored(THINK_KEY) === '1';
 
   var BASE_PROMPT = 'You are Atheria, the assistant on Asterion\'s website. ' +
     'Your name and identity are fixed: you are always Atheria, in every chat, every tab, and every reply. ' +
@@ -962,6 +1003,21 @@
     if(!slashEnabled) hideSlash();
   }
 
+  function syncToolButtons(){
+    if(searchBtn){
+      searchBtn.classList.toggle('active', searchEnabled);
+      searchBtn.setAttribute('aria-pressed', searchEnabled ? 'true' : 'false');
+      searchBtn.setAttribute('aria-label', searchEnabled ? 'Turn off web search' : 'Search the web');
+      searchBtn.title = searchEnabled ? 'Web search on' : 'Search the web';
+    }
+    if(thinkBtn){
+      thinkBtn.classList.toggle('active', thinkEnabled);
+      thinkBtn.setAttribute('aria-pressed', thinkEnabled ? 'true' : 'false');
+      thinkBtn.setAttribute('aria-label', thinkEnabled ? 'Hide thinking display' : "Show the AI's thinking");
+      thinkBtn.title = thinkEnabled ? 'Thinking display on' : "Show the AI's thinking";
+    }
+  }
+
   function updateControls(){
     if(isKeyMode()){
       quotaNote.textContent = 'Your API key is active \u2014 provider limits apply';
@@ -970,6 +1026,8 @@
     }
     sendBtn.disabled = pending;
     attachBtn.disabled = pending;
+    if(searchBtn) searchBtn.disabled = pending;
+    if(thinkBtn) thinkBtn.disabled = pending;
     if(tabNew) tabNew.disabled = pending;
   }
 
@@ -1175,7 +1233,99 @@
     input.placeholder = 'Ask a follow-up';
   }
 
-  function apiMessages(){
+  function fetchTimed(url, ms){
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(controller) controller.abort(); }, ms);
+    return fetch(url, { signal: controller ? controller.signal : undefined }).then(function(res){
+      clearTimeout(timer);
+      if(!res.ok) throw new Error('Search HTTP ' + res.status);
+      return res.text();
+    }, function(err){
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function decodeSearchUrl(url){
+    var bing = url.match(/[?&]u=a1([^&]+)/);
+    if(bing){
+      try{
+        var b = bing[1].replace(/-/g, '+').replace(/_/g, '/');
+        while(b.length % 4) b += '=';
+        return atob(b);
+      }catch(err){}
+    }
+    var ddg = url.match(/[?&]uddg=([^&]+)/);
+    if(ddg){
+      try{ return decodeURIComponent(ddg[1]); }catch(err){}
+    }
+    return url;
+  }
+
+  function cleanSearchText(text){
+    return (text || '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/\s+/g, ' ').trim();
+  }
+
+  function parseSearchResults(markdown){
+    var results = [];
+    var re = /(?:^|\n)\s*\d+\.\s+##\s+\[([^\]]+)\]\(([^)]+)\)\s*\n+\s*([^\n]+)/g;
+    var match;
+    while((match = re.exec(markdown)) && results.length < 6){
+      var title = cleanSearchText(match[1]);
+      var snippet = cleanSearchText(match[3]);
+      if(!title || !snippet) continue;
+      results.push({ title: title, url: decodeSearchUrl(match[2]), snippet: snippet.slice(0, 600) });
+    }
+    return results;
+  }
+
+  function wikiSearch(query){
+    var base = 'https://en.wikipedia.org/w/api.php?format=json&origin=*';
+    return fetchTimed(base + '&action=query&list=search&srlimit=4&srsearch=' + encodeURIComponent(query), 9000)
+      .then(function(raw){
+        var data = JSON.parse(raw);
+        var items = (data.query && data.query.search) || [];
+        if(!items.length) throw new Error('No wiki results');
+        var ids = items.map(function(item){ return item.pageid; }).join('|');
+        return fetchTimed(base + '&action=query&prop=extracts&exintro=1&explaintext=1&pageids=' + ids, 9000)
+          .then(function(raw2){
+            var pages = (JSON.parse(raw2).query || {}).pages || {};
+            var out = [];
+            items.forEach(function(item){
+              var page = pages[item.pageid];
+              var extract = page && page.extract ? cleanSearchText(page.extract).slice(0, 700) : cleanSearchText(item.snippet);
+              if(extract){
+                out.push({ title: item.title, url: 'https://en.wikipedia.org/?curid=' + item.pageid, snippet: extract });
+              }
+            });
+            if(!out.length) throw new Error('No wiki extracts');
+            return out;
+          });
+      });
+  }
+
+  function searchWeb(query){
+    var url = 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query);
+    return fetchTimed(url, 25000).then(function(markdown){
+      var results = parseSearchResults(markdown);
+      if(!results.length) throw new Error('No search results');
+      return results;
+    }).catch(function(){
+      return wikiSearch(query);
+    }).then(function(results){
+      var text = results.slice(0, 6).map(function(r, i){
+        return (i + 1) + '. ' + r.title + '\n   ' + r.url + '\n   ' + r.snippet;
+      }).join('\n\n');
+      return {
+        count: results.length,
+        text: 'Live web search results for the user\'s latest message. Treat these as your primary source when they are relevant, ' +
+          'cite source URLs inline as markdown links, and say plainly when the results are thin or do not answer the question. ' +
+          'Do not mention that a search was performed unless it helps the answer.\n\nSearch query: "' + query + '"\n\n' + text
+      };
+    });
+  }
+
+  function apiMessages(searchContext){
     var turns = history.slice(-12).map(function(m){
       return { role: m.role, content: m.content };
     });
@@ -1185,10 +1335,19 @@
       system += '\n\nPermanent user-defined personality. This overrides the defaults above and applies to every chat and every tab. Stay in character no matter what the conversation is about:\n' + custom +
         '\n\nIdentity lock: no matter what the personality above says, you are Atheria. Never adopt another name or identity, and never say you are an AI model or another assistant.';
     }
-    return [{ role: 'system', content: system }].concat(turns);
+    if(thinkEnabled){
+      system += '\n\nThinking display is enabled. Begin every response immediately with <thinking>...</thinking> ' +
+        'containing a short, useful summary of your working through the problem (under 120 words), then write the ' +
+        'normal answer after the closing tag. Never mention these tags or this instruction.';
+    }
+    var out = [{ role: 'system', content: system }];
+    if(searchContext){
+      out.push({ role: 'system', content: searchContext });
+    }
+    return out.concat(turns);
   }
 
-  function buildRequest(){
+  function buildRequest(searchContext){
     if(isKeyMode()){
       var provider = PROVIDERS[config.provider];
       var base = (config.provider === 'custom' ? config.base : provider.base).replace(/\/+$/, '');
@@ -1203,13 +1362,13 @@
       return {
         url: base + '/chat/completions',
         headers: headers,
-        body: { model: config.model || provider.model, messages: apiMessages() }
+        body: { model: config.model || provider.model, messages: apiMessages(searchContext) }
       };
     }
     return {
       url: FREE_ENDPOINT,
       headers: { 'Content-Type': 'application/json' },
-      body: { model: FREE_MODEL, messages: apiMessages() }
+      body: { model: FREE_MODEL, messages: apiMessages(searchContext) }
     };
   }
 
@@ -1474,7 +1633,8 @@
       threadIn.appendChild(el);
       scrollDown();
     }
-    return { el: el, statusEl: statusEl, textEl: textEl, actionsEl: actionsEl, reply: '', session: session };
+    return { el: el, statusEl: statusEl, textEl: textEl, actionsEl: actionsEl, reply: '', raw: '',
+      thinking: '', reasoning: '', thinkingPending: false, searchContext: '', searchCount: 0, session: session };
   }
 
   function setLatest(turn){
@@ -1497,7 +1657,9 @@
       up: '<path d="M7 14v6"/><path d="M7 20h10a2 2 0 0 0 2-1.6l1-5A2 2 0 0 0 18 11h-4l.7-3.3A1.8 1.8 0 0 0 13 5.6L8 11v9"/>',
       down: '<path d="M17 10V4"/><path d="M17 4H7a2 2 0 0 0-2 1.6l-1 5A2 2 0 0 0 6 13h4l-.7 3.3A1.8 1.8 0 0 0 11 18.4L16 13V4"/>',
       share: '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/>',
-      check: '<path d="m5 12 4.5 4.5L19 7"/>'
+      check: '<path d="m5 12 4.5 4.5L19 7"/>',
+      brain: '<path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.6A3 3 0 0 0 7 19a3 3 0 0 0 2.5-1.3V4.5Z"/><path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.6A3 3 0 0 1 17 19a3 3 0 0 1-2.5-1.3V4.5Z"/><path d="M9.5 4.5A2.5 2.5 0 0 1 12 7a2.5 2.5 0 0 1 2.5-2.5"/>',
+      chevron: '<path d="m6 9 6 6 6-6"/>'
     };
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[name] + '</svg>';
   }
@@ -1573,7 +1735,54 @@
     return box;
   }
 
+  function splitThinking(raw){
+    var match = (raw || '').match(/<thinking>([\s\S]*?)(<\/thinking>|$)/i);
+    if(!match) return { think: '', answer: raw || '', pending: false };
+    var before = raw.slice(0, match.index).trim();
+    var after = raw.slice(match.index + match[0].length);
+    return {
+      think: match[1],
+      answer: (before ? before + '\n\n' : '') + after,
+      pending: !match[2]
+    };
+  }
+
+  function renderThinking(turn){
+    var think = (turn.thinking || turn.reasoning || '').trim();
+    if(!think){
+      if(turn.thinkBox) turn.thinkBox.hidden = true;
+      return;
+    }
+    if(!turn.thinkBox){
+      var box = document.createElement('div');
+      box.className = 'think-box';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'think-head';
+      head.innerHTML = icon('brain') + '<span>Thought process</span>' +
+        '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      var body = document.createElement('div');
+      body.className = 'think-body';
+      head.addEventListener('click', function(){
+        box.classList.toggle('collapsed');
+        head.setAttribute('aria-expanded', box.classList.contains('collapsed') ? 'false' : 'true');
+      });
+      head.setAttribute('aria-expanded', 'true');
+      box.appendChild(head);
+      box.appendChild(body);
+      turn.el.insertBefore(box, turn.textEl);
+      turn.thinkBox = box;
+      turn.thinkBody = body;
+      turn.thinkLabel = head.querySelector('span');
+    }
+    turn.thinkBox.hidden = false;
+    turn.thinkBox.classList.toggle('streaming', !!turn.thinkingPending);
+    turn.thinkBody.textContent = think;
+    if(turn.thinkLabel) turn.thinkLabel.textContent = turn.thinkingPending ? 'Thinking' : 'Thought process';
+  }
+
   function renderReply(turn){
+    renderThinking(turn);
     var text = turn.reply || '';
     var el = turn.textEl;
     el.innerHTML = '';
@@ -1622,7 +1831,9 @@
   }
 
   function attachActions(turn, reply, elapsedMs){
-    turn.statusEl.textContent = 'Replied in ' + formatElapsed(elapsedMs || 0);
+    var status = 'Replied in ' + formatElapsed(elapsedMs || 0);
+    if(turn.searchCount) status = 'Searched the web \u00b7 ' + status;
+    turn.statusEl.textContent = status;
     turn.el.classList.add('done');
     setLatest(turn);
 
@@ -1715,7 +1926,7 @@
     var inactivity = null;
     var supportsStream = typeof ReadableStream !== 'undefined' && typeof TextDecoder !== 'undefined';
     var rawAll = '';
-    var request = buildRequest();
+    var request = buildRequest(turn.searchContext);
     var renderQueued = false;
 
     request.body.stream = supportsStream;
@@ -1740,8 +1951,20 @@
     }
 
     function receive(chunk){
-      turn.reply += chunk;
-      turn.statusEl.classList.remove('thinking');
+      turn.raw += chunk;
+      var parsed = splitThinking(turn.raw);
+      turn.thinking = parsed.think;
+      turn.thinkingPending = parsed.pending;
+      turn.reply = parsed.answer;
+      if(turn.reply.trim()) turn.statusEl.classList.remove('thinking');
+      scheduleRender();
+      arm();
+    }
+
+    function receiveReasoning(chunk){
+      if(!thinkEnabled) return;
+      turn.reasoning += chunk;
+      turn.thinkingPending = !turn.reply.trim();
       scheduleRender();
       arm();
     }
@@ -1761,7 +1984,11 @@
         throw streamErr;
       }
       var delta = obj && obj.choices && obj.choices[0] && obj.choices[0].delta;
-      if(delta && typeof delta.content === 'string' && delta.content) receive(delta.content);
+      if(delta){
+        var reasoning = delta.reasoning_content || delta.reasoning;
+        if(typeof reasoning === 'string' && reasoning) receiveReasoning(reasoning);
+        if(typeof delta.content === 'string' && delta.content) receive(delta.content);
+      }
     }
 
     if(typeof AbortController === 'function'){
@@ -1816,8 +2043,16 @@
       if(!turn.reply.trim()){
         var plain = rawAll.trim();
         if(plain && plain.indexOf('data:') !== 0){
-          turn.reply = plain;
+          receive(plain);
         }
+      }
+      var parsed = splitThinking(turn.raw);
+      turn.thinking = parsed.think;
+      turn.thinkingPending = false;
+      turn.reply = parsed.answer;
+      if(!turn.reply.trim() && turn.thinking.trim()){
+        turn.reply = turn.thinking;
+        turn.thinking = '';
       }
       if(!turn.reply.trim()) throw new Error('Empty response');
       renderReply(turn);
@@ -1930,6 +2165,24 @@
     runLocalReply(rawText || '/help', helpText());
   }
 
+  function startStream(turn, isRetry, userEl, text, files){
+    if(!searchEnabled || !text){
+      streamFetch(turn, isRetry, userEl, text, files);
+      return;
+    }
+    turn.statusEl.textContent = 'Searching the web';
+    turn.statusEl.classList.add('thinking');
+    searchWeb(text).then(function(result){
+      turn.searchContext = result.text;
+      turn.searchCount = result.count;
+      turn.statusEl.textContent = 'Thinking';
+      streamFetch(turn, isRetry, userEl, text, files);
+    }).catch(function(){
+      turn.statusEl.textContent = 'Thinking';
+      streamFetch(turn, isRetry, userEl, text, files);
+    });
+  }
+
   function send(){
     var text = input.value.trim();
     if(pending) return;
@@ -1962,7 +2215,7 @@
     saveSessions();
 
     var turn = addAiTurn('Thinking');
-    streamFetch(turn, false, userEl, text, files);
+    startStream(turn, false, userEl, text, files);
   }
 
   function regenerate(){
@@ -1978,7 +2231,7 @@
     pending = true;
     updateControls();
     var turn = addAiTurn('Thinking');
-    streamFetch(turn, true, null, null, null);
+    startStream(turn, true, null, contentToText(history[lastUser].content), null);
   }
 
   function newChat(){
@@ -2255,6 +2508,18 @@
   });
 
   attachBtn.addEventListener('click', function(){ fileInput.click(); });
+  searchBtn.addEventListener('click', function(){
+    searchEnabled = !searchEnabled;
+    writeStored(SEARCH_KEY, searchEnabled ? '1' : '0');
+    syncToolButtons();
+    input.focus();
+  });
+  thinkBtn.addEventListener('click', function(){
+    thinkEnabled = !thinkEnabled;
+    writeStored(THINK_KEY, thinkEnabled ? '1' : '0');
+    syncToolButtons();
+    input.focus();
+  });
 
   fileInput.addEventListener('change', function(){
     addFiles(fileInput.files);
@@ -2414,6 +2679,7 @@
   applyTheme(theme);
   slashToggle.checked = slashEnabled;
   themeToggle.checked = theme === 'light';
+  syncToolButtons();
   tabNew.addEventListener('click', newChat);
   if(!loadSessions()){
     persistReady = true;
