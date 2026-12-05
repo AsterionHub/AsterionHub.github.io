@@ -243,8 +243,6 @@
   .iconbtn.active{background:#26382d;border-color:#4b7d5e;color:#9de7b6}
   .iconbtn.active:hover{background:#2e4437;border-color:#5a916e;color:#b6f4ca}
   .iconbtn:disabled{opacity:.45;cursor:default}
-  #searchBtn{width:auto;height:34px;border-radius:999px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:7px}
-  #searchBtn .lbl{font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap}
   .sendbtn{width:34px;height:34px;flex:none;border-radius:50%;border:0;background:#f2f2f2;color:#171717;
     display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .1s}
   .sendbtn svg{width:17px;height:17px;display:block;pointer-events:none}
@@ -612,10 +610,6 @@
             </button>
           </div>
           <div class="right-tools">
-            <button class="iconbtn" id="searchBtn" type="button" aria-label="Search the web" aria-pressed="false" title="Search the web">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <span class="lbl">Search</span>
-            </button>
             <button class="sendbtn" id="sendBtn" type="submit" aria-label="Send message" title="Send" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
             </button>
@@ -775,7 +769,6 @@
   var CONFIG_KEY = 'atheria_config_v1';
   var THEME_KEY = 'atheria_theme_v1';
   var SLASH_KEY = 'atheria_slash_v1';
-  var SEARCH_KEY = 'atheria_search_v1';
   var THINK_KEY = 'atheria_think_v1';
   var PERSONA_KEY = 'atheria_persona_v1';
   var PERSONA_ON_KEY = 'atheria_persona_on_v1';
@@ -847,7 +840,6 @@
   var bugSend = document.getElementById('bugSend');
   var clearAllBtn = document.getElementById('clearAll');
   var freeNote = document.getElementById('freeNote');
-  var searchBtn = document.getElementById('searchBtn');
   var thinkBtn = document.getElementById('thinkBtn');
   var tabList = document.getElementById('tabList');
   var tabNew = document.getElementById('tabNew');
@@ -874,7 +866,6 @@
 
   var theme = readStored(THEME_KEY) === 'light' ? 'light' : 'dark';
   var slashEnabled = readStored(SLASH_KEY) !== '0';
-  var searchEnabled = readStored(SEARCH_KEY) === '1';
   var thinkEnabled = readStored(THINK_KEY) === '1';
 
   var IDENTITY_PROMPT = 'IDENTITY LOCK — HIGHEST PRIORITY. You are Atheria, the assistant built by Asterion. ' +
@@ -1067,15 +1058,6 @@
   }
 
   function syncToolButtons(){
-    var free = isFreeProvider();
-    if(searchBtn){
-      searchBtn.hidden = !free;
-      searchBtn.style.display = free ? '' : 'none';
-      searchBtn.classList.toggle('active', free && searchEnabled);
-      searchBtn.setAttribute('aria-pressed', searchEnabled ? 'true' : 'false');
-      searchBtn.setAttribute('aria-label', searchEnabled ? 'Turn off web search' : 'Search the web');
-      searchBtn.title = searchEnabled ? 'Web search on' : 'Search the web';
-    }
     if(thinkBtn){
       thinkBtn.classList.toggle('active', thinkEnabled);
       thinkBtn.setAttribute('aria-pressed', thinkEnabled ? 'true' : 'false');
@@ -1092,7 +1074,6 @@
     }
     sendBtn.disabled = pending;
     attachBtn.disabled = pending;
-    if(searchBtn) searchBtn.disabled = pending;
     if(thinkBtn) thinkBtn.disabled = pending;
     if(tabNew) tabNew.disabled = pending;
   }
@@ -2396,8 +2377,20 @@
     runLocalReply(rawText || '/help', helpText());
   }
 
+  function needsWebSearch(text){
+    var q = (text || '').toLowerCase();
+    if(q.length < 3) return false;
+    if(/^\/(help|ping|clear|theme|image|export)\b/.test(q)) return false;
+    if(/https?:\/\//.test(q)) return true;
+    if(/\b(search|google|look ?up|find online|browse|web ?search|check online|latest|current|currently|today|tonight|yesterday|this week|this month|this year|news|headlines|trending|price|stock price|weather|forecast|score|schedule|release date|released|new version|newest|up to date|up-to-date|who won|what'?s new)\b/.test(q)) return true;
+    if(/\b(install|uninstall|download|package manager|dependency|dependencies|changelog|release notes|documentation|api reference|official docs|error message|stack trace|traceback|compile error|build error)\b/.test(q)) return true;
+    if(/\b(npm|pip3?|apt|apt-get|brew|winget|choco|dnf|pacman|yay|cargo|gem|composer|go get|npx|yarn|pnpm)\b/.test(q)) return true;
+    if(/\b20(2[4-9]|3\d)\b/.test(q)) return true;
+    return false;
+  }
+
   function startStream(turn, isRetry, userEl, text, files){
-    if(!searchEnabled || !text || !isFreeProvider()){
+    if(!text || !needsWebSearch(text)){
       streamFetch(turn, isRetry, userEl, text, files);
       return;
     }
@@ -2754,12 +2747,6 @@
   });
 
   attachBtn.addEventListener('click', function(){ fileInput.click(); });
-  searchBtn.addEventListener('click', function(){
-    searchEnabled = !searchEnabled;
-    writeStored(SEARCH_KEY, searchEnabled ? '1' : '0');
-    syncToolButtons();
-    input.focus();
-  });
   thinkBtn.addEventListener('click', function(){
     thinkEnabled = !thinkEnabled;
     writeStored(THINK_KEY, thinkEnabled ? '1' : '0');
