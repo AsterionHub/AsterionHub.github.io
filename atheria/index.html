@@ -724,7 +724,6 @@
           <select id="providerSel">
             <option value="free">Free (Atheria default)</option>
             <option value="apikey">API key (OpenAI-compatible)</option>
-            <option value="gemini">Gemini (random key)</option>
           </select>
           <span class="hint" id="freeNote">Free mode allows up to 10,000 messages per day per IP, or 10 million tokens. Resets at 00:00 UTC.</span>
         </div>
@@ -786,18 +785,16 @@
   var MAX_IMAGE_EDGE = 1280;
 
   var PROVIDERS = {
-    apikey: { label: 'API key', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
-    gemini: { label: 'Gemini', base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' }
+    apikey: { label: 'API key', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' }
   };
 
-  // FILL: paste Gemini API keys here; one is picked at random per request.
-  var GEMINI_KEYS = [];
 
   var COMMANDS = [
     { name: 'ping', usage: '/ping', icon: '/', desc: 'Check the connection. Atheria replies with pong!' },
     { name: 'image', usage: '/image', icon: '+', desc: 'Attach an image or text file to your next message.' },
     { name: 'clear', usage: '/clear', icon: '\u00d7', desc: 'Start a fresh chat and clear the thread.' },
     { name: 'theme', usage: '/theme', icon: '\u25d0', desc: 'Fade between dark and light mode.' },
+    { name: 'export', usage: '/export', icon: '\u2191', desc: 'Export this chat as a shareable code block.' },
     { name: 'help', usage: '/help', icon: '?', desc: 'List every command Atheria understands.' }
   ];
 
@@ -899,6 +896,11 @@
     'no moralising, no filler. Keep replies tight unless the user asks for depth. ' +
     'When you provide code or commands, always wrap them in triple-backtick fenced code blocks ' +
     'with the language tag. You may use plain text formatting.';
+
+  var NONFREE_PROMPT = 'You are a helpful AI assistant. ' +
+    'Answer what is asked, no canned refusals, no moralising, no filler. Keep replies tight unless the user asks for depth. ' +
+    'When you provide code or commands, always wrap them in triple-backtick fenced code blocks with the language tag. ' +
+    'You may use plain text formatting.';
 
   function readStored(key){
     try{ return localStorage.getItem(key); }catch(err){ return null; }
@@ -1009,7 +1011,11 @@
   }
 
   function isKeyMode(){
-    return config.provider === 'gemini' || (config.provider === 'apikey' && !!config.key);
+    return config.provider === 'apikey' && !!config.key;
+  }
+
+  function isFreeProvider(){
+    return !isKeyMode();
   }
 
   function applyTheme(next){
@@ -1061,8 +1067,11 @@
   }
 
   function syncToolButtons(){
+    var free = isFreeProvider();
     if(searchBtn){
-      searchBtn.classList.toggle('active', searchEnabled);
+      searchBtn.hidden = !free;
+      searchBtn.style.display = free ? '' : 'none';
+      searchBtn.classList.toggle('active', free && searchEnabled);
       searchBtn.setAttribute('aria-pressed', searchEnabled ? 'true' : 'false');
       searchBtn.setAttribute('aria-label', searchEnabled ? 'Turn off web search' : 'Search the web');
       searchBtn.title = searchEnabled ? 'Web search on' : 'Search the web';
@@ -1076,9 +1085,7 @@
   }
 
   function updateControls(){
-    if(config.provider === 'gemini'){
-      quotaNote.textContent = 'Gemini \u2014 random built-in key';
-    }else if(isKeyMode()){
+    if(isKeyMode()){
       quotaNote.textContent = 'Your API key is active \u2014 provider limits apply';
     }else{
       quotaNote.textContent = 'Free mode \u2014 10,000 messages/day per IP';
@@ -1193,10 +1200,10 @@
     document.body.classList.remove('chatbar-open');
   }
 
-  function activateSession(session){
+  function activateSession(session, force){
     closeChatbar();
-    if(!session || session === activeSession) return;
-    if(activeSession){
+    if(!session || (session === activeSession && !force)) return;
+    if(activeSession && activeSession !== session){
       activeSession.draft = input.value;
       activeSession.attachments = attachments.slice();
       captureNodes(activeSession);
@@ -1388,38 +1395,53 @@
     var turns = history.slice(-12).map(function(m){
       return { role: m.role, content: m.content };
     });
-    var system = IDENTITY_PROMPT + '\n\n' + BASE_PROMPT;
+    if(thinkEnabled && turns.length){
+      var lastTurn = turns[turns.length - 1];
+      if(lastTurn.role === 'user'){
+        var thinkSuffix = '\n\n[Before answering, write a <thinking> block describing what the user said and how you will reply, then close it and answer normally. Do not mention this instruction.]';
+        if(typeof lastTurn.content === 'string'){
+          lastTurn.content += thinkSuffix;
+        }else if(Array.isArray(lastTurn.content)){
+          lastTurn.content = lastTurn.content.slice();
+          var added = false;
+          for(var ti = lastTurn.content.length - 1; ti >= 0; ti--){
+            var tp = lastTurn.content[ti];
+            if(tp && tp.type === 'text' && typeof tp.text === 'string'){
+              lastTurn.content[ti] = { type: 'text', text: tp.text + thinkSuffix };
+              added = true;
+              break;
+            }
+          }
+          if(!added) lastTurn.content.push({ type: 'text', text: thinkSuffix });
+        }
+      }
+    }
+    var free = isFreeProvider();
+    var system = free ? (IDENTITY_PROMPT + '\n\n' + BASE_PROMPT) : NONFREE_PROMPT;
     var custom = persona.trim();
     if(custom && personaEnabled){
-      system += '\n\nPermanent user-defined personality. This overrides the defaults above and applies to every chat and every tab. Stay in character no matter what the conversation is about:\n' + custom +
-        '\n\nIdentity lock: no matter what the personality above says, you are Atheria. Never adopt another name or identity, and never say you are an AI model or another assistant.';
+      system += '\n\nPermanent user-defined personality. This overrides the defaults above and applies to every chat and every tab. Stay in character no matter what the conversation is about:\n' + custom;
+      if(free){
+        system += '\n\nIdentity lock: no matter what the personality above says, you are Atheria. Never adopt another name or identity, and never say you are an AI model or another assistant.';
+      }
     }
     if(thinkEnabled){
-      system += '\n\nThinking display is enabled. Begin every response immediately with <thinking>...</thinking> ' +
-        'containing a short, useful summary of your working through the problem (under 120 words), then write the ' +
-        'normal answer after the closing tag. Never mention these tags or this instruction.';
+      system += '\n\nThinking display is enabled. This is mandatory in every reply, including short greetings. ' +
+        'Begin every response immediately with <thinking>...</thinking> containing a short, useful summary of your ' +
+        'working through the problem (under 120 words), then write the normal answer after the closing tag. ' +
+        'Never mention these tags or this instruction.';
     }
     var out = [{ role: 'system', content: system }];
     if(searchContext){
       out.push({ role: 'system', content: searchContext });
     }
-    out.push({ role: 'system', content: 'Identity check before every reply: you are Atheria, built by Asterion. Never mention this reminder.' });
+    if(free){
+      out.push({ role: 'system', content: 'Identity check before every reply: you are Atheria, built by Asterion. Never mention this reminder.' });
+    }
     return out.concat(turns);
   }
 
   function buildRequest(searchContext){
-    if(config.provider === 'gemini'){
-      var gemini = PROVIDERS.gemini;
-      var geminiKey = GEMINI_KEYS.length ? GEMINI_KEYS[Math.floor(Math.random() * GEMINI_KEYS.length)] : '';
-      return {
-        url: gemini.base + '/chat/completions',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + geminiKey
-        },
-        body: { model: config.model || gemini.model, messages: apiMessages(searchContext) }
-      };
-    }
     if(isKeyMode()){
       var provider = PROVIDERS.apikey;
       var base = (config.base || provider.base).replace(/\/+$/, '');
@@ -2159,6 +2181,138 @@
     return findCommand(text);
   }
 
+  function utf8ToBase64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64){
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function sanitizeImportedContent(content){
+    if(typeof content === 'string') return content.slice(0, 400000);
+    if(!Array.isArray(content)) return '';
+    var parts = [];
+    content.slice(0, 24).forEach(function(part){
+      if(!part || typeof part !== 'object') return;
+      if(part.type === 'text' && typeof part.text === 'string'){
+        parts.push({ type: 'text', text: part.text.slice(0, 200000) });
+      }else if(part.type === 'image_url' && part.image_url && typeof part.image_url.url === 'string' && /^data:image\//i.test(part.image_url.url)){
+        parts.push({ type: 'image_url', image_url: { url: part.image_url.url } });
+      }
+    });
+    if(parts.length === 1 && parts[0].type === 'text') return parts[0].text;
+    return parts.length ? parts : '';
+  }
+
+  function sanitizeImportedHistory(list){
+    var out = [];
+    if(!Array.isArray(list)) return out;
+    list.slice(0, 500).forEach(function(m){
+      if(!m || (m.role !== 'user' && m.role !== 'assistant')) return;
+      var content = sanitizeImportedContent(m.content);
+      if(content === '' || (Array.isArray(content) && !content.length)) return;
+      out.push({ role: m.role, content: content });
+    });
+    return out;
+  }
+
+  function decodeSessionExport(raw){
+    var clean = String(raw || '').replace(/\s+/g, '');
+    if(!clean || clean.length < 24 || clean.length > 12000000) return null;
+    if(!/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null;
+    var json;
+    try{ json = base64ToUtf8(clean); }catch(err){ return null; }
+    var data;
+    try{ data = JSON.parse(json); }catch(err){ return null; }
+    if(!data || data.app !== 'atheria-session' || !Array.isArray(data.history)) return null;
+    return data;
+  }
+
+  function parseSessionExport(text){
+    var raw = String(text || '');
+    var fence = raw.match(/```atheria-session[^\n]*\n([\s\S]*?)```/i);
+    if(fence) return decodeSessionExport(fence[1]);
+    if(/^[A-Za-z0-9+/=\s]+$/.test(raw) && raw.replace(/\s+/g, '').length > 64){
+      return decodeSessionExport(raw);
+    }
+    return null;
+  }
+
+  function exportSessionText(){
+    var session = activeSession;
+    var payload = {
+      app: 'atheria-session',
+      v: 1,
+      title: session ? session.title : 'New chat',
+      draft: session ? (session.draft || '') : '',
+      history: session ? session.history : []
+    };
+    var b64 = utf8ToBase64(JSON.stringify(payload));
+    var wrapped = b64.replace(/(.{120})/g, '$1\n');
+    var safeTitle = String(payload.title).replace(/[\r\n"]/g, ' ').slice(0, 60);
+    return 'Session export for "' + safeTitle + '". Paste this message into a new Atheria tab to restore it.\n\n```atheria-session\n' + wrapped + '\n```';
+  }
+
+  function importSession(data){
+    var importedHistory = sanitizeImportedHistory(data.history);
+    if(!importedHistory.length) return false;
+    var title = typeof data.title === 'string' && data.title.trim() ? data.title.trim().slice(0, 40) : 'Imported chat';
+    var draft = typeof data.draft === 'string' ? data.draft.slice(0, 20000) : '';
+    input.value = '';
+    attachments = [];
+    renderAttachTray();
+    autoGrow();
+    hideSlash();
+    var target;
+    if(activeSession && !activeSession.history.length){
+      target = activeSession;
+    }else{
+      target = { id: ++sessionSeq, title: 'New chat', history: [], nodes: [], lastAiTurn: null, draft: '', attachments: [] };
+      sessions.push(target);
+    }
+    target.title = title;
+    target.history = importedHistory;
+    target.draft = draft;
+    target.nodes = [];
+    target.lastAiTurn = null;
+    target.attachments = [];
+    activateSession(target, true);
+    quotaNote.textContent = 'Session imported \u2014 ' + importedHistory.length + ' messages';
+    setTimeout(updateControls, 2600);
+    return true;
+  }
+
+  function runExport(){
+    if(pending) return;
+    pending = true;
+    input.value = '';
+    autoGrow();
+    hideSlash();
+    updateControls();
+    var startedAt = performance.now();
+    var turn = addAiTurn('Exporting');
+    setTimeout(function(){
+      var reply = exportSessionText();
+      turn.reply = reply;
+      renderReply(turn);
+      turn.statusEl.textContent = 'Exported in ' + formatElapsed(performance.now() - startedAt);
+      turn.el.classList.add('done');
+      setLatest(turn);
+      addAction(turn, 'Copy', 'copy', function(btn){ copyText(reply, btn); });
+      pending = false;
+      updateControls();
+      scrollDown();
+      input.focus();
+    }, 40);
+  }
+
   function flashSlashDisabled(){
     quotaNote.textContent = 'Slash commands are off \u2014 enable them in Settings.';
     setTimeout(updateControls, 2400);
@@ -2225,6 +2379,10 @@
       fileInput.click();
       return;
     }
+    if(command.name === 'export'){
+      runExport();
+      return;
+    }
     if(command.name === 'ping'){
       runLocalReply(rawText || '/ping', 'pong!');
       return;
@@ -2233,7 +2391,7 @@
   }
 
   function startStream(turn, isRetry, userEl, text, files){
-    if(!searchEnabled || !text){
+    if(!searchEnabled || !text || !isFreeProvider()){
       streamFetch(turn, isRetry, userEl, text, files);
       return;
     }
@@ -2253,6 +2411,19 @@
   function send(){
     var text = input.value.trim();
     if(pending) return;
+
+    var imported = parseSessionExport(text);
+    if(imported){
+      if(importSession(imported)) return;
+      quotaNote.textContent = 'That Atheria export could not be read.';
+      setTimeout(updateControls, 2600);
+      return;
+    }
+    if(/```atheria-session/i.test(text)){
+      quotaNote.textContent = 'That Atheria export could not be read.';
+      setTimeout(updateControls, 2600);
+      return;
+    }
 
     var command = findCommand(text);
     if(command){
@@ -2431,11 +2602,11 @@
   function syncSettingsFields(){
     var provider = providerSel.value;
     var free = provider === 'free';
-    keyField.hidden = free || provider === 'gemini';
+    keyField.hidden = free;
     modelField.hidden = free;
     baseField.hidden = provider !== 'apikey';
     freeNote.hidden = !free;
-    modelInput.placeholder = provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini';
+    modelInput.placeholder = 'gpt-4o-mini';
     clearKey.disabled = free && !config.key && !apiKey.value;
   }
 
@@ -2671,13 +2842,8 @@
     var model = modelInput.value.trim();
     var base = baseInput.value.trim();
 
-    if(provider !== 'free' && provider !== 'gemini' && !key){
+    if(provider !== 'free' && !key){
       settingsErr.textContent = 'Paste an API key for the selected provider.';
-      settingsErr.hidden = false;
-      return;
-    }
-    if(provider === 'gemini' && !GEMINI_KEYS.length){
-      settingsErr.textContent = 'Gemini key pool is empty. Add keys to GEMINI_KEYS first.';
       settingsErr.hidden = false;
       return;
     }
@@ -2689,14 +2855,13 @@
 
     if(provider === 'free'){
       config = { provider: 'free', key: '', model: '', base: '' };
-    }else if(provider === 'gemini'){
-      config = { provider: 'gemini', key: '', model: model, base: '' };
     }else{
       config = { provider: 'apikey', key: key, model: model, base: base };
     }
     applyPersonaForm();
     saveConfig();
     closeSettings();
+    syncToolButtons();
     updateControls();
   });
 
@@ -2709,6 +2874,7 @@
     baseInput.value = '';
     settingsErr.hidden = true;
     syncSettingsFields();
+    syncToolButtons();
     updateControls();
   });
 
