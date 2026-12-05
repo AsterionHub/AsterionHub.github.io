@@ -85,7 +85,7 @@
   .chatbar-brand{display:flex;align-items:center;gap:11px;height:54px;flex:none;padding:0 13px;
     color:#e6e6e6;font-size:22px;font-weight:750;letter-spacing:-.025em;transition:background .15s}
   .chatbar-brand:hover{background:rgba(255,255,255,.05);color:#fff}
-  .chatbar-brand img{width:34px;height:34px;object-fit:contain;flex:none}
+  .chatbar-brand img{width:28px;height:28px;object-fit:contain;flex:none}
   .chatbar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 8px}
   .chatbar-head h2{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .tablist{display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow-y:auto;overflow-x:hidden;
@@ -158,7 +158,7 @@
   .workspace.chat-empty .thread{flex:0 0 auto;overflow:visible}
   .workspace.chat-empty .thread-in{max-width:760px;min-height:0;padding:0 24px 18px;display:flex;justify-content:center}
   .workspace.chat-empty .empty{margin:0;padding:0;opacity:1;text-align:center}
-  .workspace.chat-empty .empty-logo{width:108px;height:108px;margin-bottom:16px}
+  .workspace.chat-empty .empty-logo{width:108px;height:108px;margin-bottom:16px;transform:translateX(-3px)}
   .workspace.chat-empty .empty h1{font-size:clamp(32px,4vw,42px);font-weight:700;letter-spacing:-.04em;color:var(--ink)}
   .workspace.chat-empty .composer-wrap{padding:0 24px 14px}
   .workspace.chat-empty .composer-in{max-width:760px}
@@ -266,10 +266,21 @@
   .settings.is-closing .settings-back{animation:settingsFadeOut .17s ease both}
   .settings.is-closing .settings-card{animation:settingsCardOut .17s ease both}
   .settings-back{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
-  .settings-card{position:relative;width:min(520px,100%);max-height:86vh;overflow:auto;background:#1d1d1d;
-    border:1px solid #3a3a3a;border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);padding:22px}
-  .settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-  .settings-head h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .settings-card{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;background:#1d1d1d;
+    border:1px solid #3a3a3a;border-radius:18px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);padding:26px}
+  .settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .settings-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .settings-sub{font-size:12px;color:var(--dim);margin-top:4px}
+  .settings-body{display:flex;flex-direction:column;gap:4px}
+  .settings-section{padding:18px 0}
+  .settings-section + .settings-section{border-top:1px solid var(--line-soft)}
+  .settings-section h3{font-size:10.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);margin-bottom:14px}
+  .settings-section .pref-row:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .settings-section .pref-row{padding:12px 0}
+  .settings-section .field:last-child{margin-bottom:0}
+  .settings-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-top:8px;padding-top:20px;border-top:1px solid var(--line-soft)}
   .xbtn{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:#a3a3a3;
     font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
   .xbtn:hover{background:#2a2a2a;color:#fff}
@@ -304,7 +315,7 @@
   .btn-primary{border:1px solid transparent;background:#f2f2f2;color:#171717}
   .btn-primary:hover{background:#fff}
   .danger-zone{display:flex;align-items:center;justify-content:space-between;gap:14px;
-    margin-top:20px;padding-top:16px;border-top:1px solid #3a3a3a}
+    padding:2px 0}
   .danger-text{display:flex;flex-direction:column;gap:2px;min-width:0}
   .danger-text b{font-size:12.5px;color:#e8a3ad}
   .danger-text span{font-size:11.5px;color:#7a7a7a;line-height:1.45}
@@ -313,6 +324,9 @@
     transition:background .15s,border-color .15s,color .15s}
   .btn-danger:hover{background:#3a1f23;border-color:#8a3b46;color:#ffc2cb}
   html[data-theme="light"] .danger-zone{border-top-color:#e2e2dd}
+  html[data-theme="light"] .settings-section + .settings-section{border-top-color:#e7e4dc}
+  html[data-theme="light"] .settings-footer{border-top-color:#e7e4dc}
+  html[data-theme="light"] .settings-sub{color:#8a857a}
   html[data-theme="light"] .btn-danger:hover{background:#f8e3e6}
   .note{font-size:11.5px;color:#7a7a7a;margin-top:12px;line-height:1.5}
 
@@ -642,79 +656,101 @@
   <div class="settings-back" id="settingsBack"></div>
   <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings-head">
-      <h2 id="settingsTitle">Settings</h2>
+      <div>
+        <h2 id="settingsTitle">Settings</h2>
+        <p class="settings-sub">Everything here is saved in this browser.</p>
+      </div>
       <button class="xbtn" id="settingsClose" type="button" aria-label="Close settings">&times;</button>
     </div>
-    <div class="warn">Adding an API key puts Atheria in limited mode: replies are billed to your provider and subject to their rate limits. Leave it on free mode to use the shared free allowance.</div>
-    <div class="pref-row">
-      <div class="pref-text">
-        <span class="pref-title">Light mode</span>
-        <span class="pref-desc">Fade into a light palette.</span>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="themeToggle">
-        <span class="track"></span>
-      </label>
+    <div class="settings-body">
+      <section class="settings-section">
+        <h3>Appearance</h3>
+        <div class="pref-row">
+          <div class="pref-text">
+            <span class="pref-title">Light mode</span>
+            <span class="pref-desc">Fade into a light palette.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="track"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Chat</h3>
+        <div class="pref-row">
+          <div class="pref-text">
+            <span class="pref-title">Slash commands</span>
+            <span class="pref-desc">Enable slash commands and hints.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="slashToggle">
+            <span class="track"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Personality</h3>
+        <div class="field">
+          <label for="personaInput">Custom personality <span>(optional)</span></label>
+          <div class="persona-box">
+            <textarea id="personaInput" maxlength="4000" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
+            <label class="switch" title="Enable or disable personality">
+              <input type="checkbox" id="personaToggle" aria-label="Enable personality">
+              <span class="track"></span>
+            </label>
+          </div>
+          <span class="hint">Saved in this browser and applied to every chat.</span>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3>Model</h3>
+        <div class="field">
+          <label for="providerSel">Provider</label>
+          <select id="providerSel">
+            <option value="free">Free (Atheria default)</option>
+            <option value="apikey">API key (OpenAI-compatible)</option>
+            <option value="gemini">Gemini (random key)</option>
+          </select>
+          <span class="hint" id="freeNote">Free mode allows up to 10,000 messages per day per IP, or 10 million tokens. Resets at 00:00 UTC.</span>
+        </div>
+        <div class="field" id="keyField">
+          <label for="apiKey">API key</label>
+          <div class="keyrow">
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+            <button class="showkey" id="showKey" type="button">Show</button>
+          </div>
+        </div>
+        <div class="field" id="modelField">
+          <label for="modelInput">Model <span>(optional)</span></label>
+          <input id="modelInput" type="text" autocomplete="off" spellcheck="false" placeholder="provider default">
+        </div>
+        <div class="field" id="baseField" hidden>
+          <label for="baseInput">Base URL</label>
+          <input id="baseInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1">
+        </div>
+        <p class="fielderr" id="settingsErr" hidden></p>
+      </section>
+
+      <section class="settings-section">
+        <h3>Data</h3>
+        <div class="danger-zone">
+          <div class="danger-text">
+            <b>Clear all data</b>
+            <span>Wipes every saved chat, setting, key, and preference from this browser.</span>
+          </div>
+          <button class="btn-danger" id="clearAll" type="button">Clear everything</button>
+        </div>
+      </section>
     </div>
-    <div class="pref-row">
-      <div class="pref-text">
-        <span class="pref-title">Slash commands</span>
-        <span class="pref-desc">Enable slash commands and hints.</span>
-      </div>
-      <label class="switch">
-        <input type="checkbox" id="slashToggle">
-        <span class="track"></span>
-      </label>
-    </div>
-    <div class="field">
-      <label for="personaInput">Personality <span>(optional)</span></label>
-      <div class="persona-box">
-        <textarea id="personaInput" maxlength="4000" placeholder="Write it like an AGENTS.md. Example: You are a blunt senior engineer. Answer in short, direct sentences. Never moralise. Prefer working code over explanation."></textarea>
-        <label class="switch" title="Enable or disable personality">
-          <input type="checkbox" id="personaToggle" aria-label="Enable personality">
-          <span class="track"></span>
-        </label>
-      </div>
-      <span class="hint">Saved to this browser and sent as a system instruction in every chat, in every tab.</span>
-    </div>
-    <div class="field">
-      <label for="providerSel">Provider</label>
-      <select id="providerSel">
-        <option value="free">Free (Atheria default)</option>
-        <option value="deepseek">DeepSeek</option>
-        <option value="openai">OpenAI</option>
-        <option value="openrouter">OpenRouter</option>
-        <option value="custom">Custom (OpenAI-compatible)</option>
-      </select>
-    </div>
-    <div class="field" id="keyField">
-      <label for="apiKey">API key</label>
-      <div class="keyrow">
-        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
-        <button class="showkey" id="showKey" type="button">Show</button>
-      </div>
-    </div>
-    <div class="field" id="modelField">
-      <label for="modelInput">Model <span>(optional)</span></label>
-      <input id="modelInput" type="text" autocomplete="off" spellcheck="false" placeholder="provider default">
-    </div>
-    <div class="field" id="baseField" hidden>
-      <label for="baseInput">Base URL</label>
-      <input id="baseInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1">
-    </div>
-    <p class="fielderr" id="settingsErr" hidden></p>
-    <div class="settings-actions">
+    <div class="settings-footer">
       <button class="btn-ghost" id="clearKey" type="button">Reset to free</button>
       <button class="btn-primary" id="saveSettings" type="button">Save</button>
     </div>
     <p class="note">Your key stays in this browser and is sent only to the provider you choose.</p>
-    <div class="danger-zone">
-      <div class="danger-text">
-        <b>Clear all data</b>
-        <span>Wipes every saved chat, setting, key, and preference from this browser.</span>
-      </div>
-      <button class="btn-danger" id="clearAll" type="button">Clear everything</button>
-    </div>
   </div>
 </div>
 
@@ -739,11 +775,12 @@
   var MAX_IMAGE_EDGE = 1280;
 
   var PROVIDERS = {
-    deepseek: { label: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
-    openai: { label: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
-    openrouter: { label: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'openrouter/auto' },
-    custom: { label: 'Custom', base: '', model: '' }
+    apikey: { label: 'API key', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+    gemini: { label: 'Gemini', base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' }
   };
+
+  // FILL: paste Gemini API keys here; one is picked at random per request.
+  var GEMINI_KEYS = [];
 
   var COMMANDS = [
     { name: 'ping', usage: '/ping', icon: '/', desc: 'Check the connection. Atheria replies with pong!' },
@@ -801,6 +838,7 @@
   var bugOk = document.getElementById('bugOk');
   var bugSend = document.getElementById('bugSend');
   var clearAllBtn = document.getElementById('clearAll');
+  var freeNote = document.getElementById('freeNote');
   var searchBtn = document.getElementById('searchBtn');
   var thinkBtn = document.getElementById('thinkBtn');
   var tabList = document.getElementById('tabList');
@@ -857,8 +895,7 @@
       if(!raw) return fallback;
       var obj = JSON.parse(raw);
       if(!obj || typeof obj !== 'object') return fallback;
-      var provider = obj.provider === 'free' || PROVIDERS[obj.provider] ? obj.provider : 'free';
-      return {
+      var provider = obj.provider === 'free' || PROVIDERS[obj.provider] ? obj.provider : 'free';      return {
         provider: provider,
         key: typeof obj.key === 'string' ? obj.key : '',
         model: typeof obj.model === 'string' ? obj.model : '',
@@ -952,7 +989,7 @@
   }
 
   function isKeyMode(){
-    return config.provider !== 'free' && !!config.key;
+    return config.provider === 'gemini' || (config.provider === 'apikey' && !!config.key);
   }
 
   function applyTheme(next){
@@ -1019,10 +1056,12 @@
   }
 
   function updateControls(){
-    if(isKeyMode()){
+    if(config.provider === 'gemini'){
+      quotaNote.textContent = 'Gemini \u2014 random built-in key';
+    }else if(isKeyMode()){
       quotaNote.textContent = 'Your API key is active \u2014 provider limits apply';
     }else{
-      quotaNote.textContent = 'Free mode \u2014 no sign-up';
+      quotaNote.textContent = 'Free mode \u2014 10,000 messages/day per IP';
     }
     sendBtn.disabled = pending;
     attachBtn.disabled = pending;
@@ -1348,20 +1387,27 @@
   }
 
   function buildRequest(searchContext){
-    if(isKeyMode()){
-      var provider = PROVIDERS[config.provider];
-      var base = (config.provider === 'custom' ? config.base : provider.base).replace(/\/+$/, '');
-      var headers = {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + config.key
+    if(config.provider === 'gemini'){
+      var gemini = PROVIDERS.gemini;
+      var geminiKey = GEMINI_KEYS.length ? GEMINI_KEYS[Math.floor(Math.random() * GEMINI_KEYS.length)] : '';
+      return {
+        url: gemini.base + '/chat/completions',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + geminiKey
+        },
+        body: { model: config.model || gemini.model, messages: apiMessages(searchContext) }
       };
-      if(config.provider === 'openrouter'){
-        headers['HTTP-Referer'] = 'https://asterionhub.github.io';
-        headers['X-Title'] = 'Atheria';
-      }
+    }
+    if(isKeyMode()){
+      var provider = PROVIDERS.apikey;
+      var base = (config.base || provider.base).replace(/\/+$/, '');
       return {
         url: base + '/chat/completions',
-        headers: headers,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + config.key
+        },
         body: { model: config.model || provider.model, messages: apiMessages(searchContext) }
       };
     }
@@ -2364,9 +2410,11 @@
   function syncSettingsFields(){
     var provider = providerSel.value;
     var free = provider === 'free';
-    keyField.hidden = free;
+    keyField.hidden = free || provider === 'gemini';
     modelField.hidden = free;
-    baseField.hidden = provider !== 'custom';
+    baseField.hidden = provider !== 'apikey';
+    freeNote.hidden = !free;
+    modelInput.placeholder = provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini';
     clearKey.disabled = free && !config.key && !apiKey.value;
   }
 
@@ -2602,17 +2650,17 @@
     var model = modelInput.value.trim();
     var base = baseInput.value.trim();
 
-    if(provider !== 'free' && !key){
+    if(provider !== 'free' && provider !== 'gemini' && !key){
       settingsErr.textContent = 'Paste an API key for the selected provider.';
       settingsErr.hidden = false;
       return;
     }
-    if(provider === 'custom' && !base){
-      settingsErr.textContent = 'A custom provider needs a base URL.';
+    if(provider === 'gemini' && !GEMINI_KEYS.length){
+      settingsErr.textContent = 'Gemini key pool is empty. Add keys to GEMINI_KEYS first.';
       settingsErr.hidden = false;
       return;
     }
-    if(provider === 'custom' && !/^https?:\/\//i.test(base)){
+    if(provider === 'apikey' && base && !/^https?:\/\//i.test(base)){
       settingsErr.textContent = 'Base URL must start with http:// or https://.';
       settingsErr.hidden = false;
       return;
@@ -2620,8 +2668,10 @@
 
     if(provider === 'free'){
       config = { provider: 'free', key: '', model: '', base: '' };
+    }else if(provider === 'gemini'){
+      config = { provider: 'gemini', key: '', model: model, base: '' };
     }else{
-      config = { provider: provider, key: key, model: model, base: base };
+      config = { provider: 'apikey', key: key, model: model, base: base };
     }
     applyPersonaForm();
     saveConfig();
