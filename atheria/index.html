@@ -1990,7 +1990,11 @@
     if(/insufficient_quota|credit_balance_exhausted|no credits remaining|billing/i.test(msg)){
       notice('The provider account has no credits left. Add billing credits with that provider, or switch back to Free mode.', true, session);
     }else if(status === 429 || /rate.?limit|too many requests/i.test(msg)){
-      notice('Rate limited \u2014 send that again in a second.', true, session);
+      if(isFreeProvider()){
+        notice('Free endpoint rate limited \u2014 wait a second and try again. If you added an API key, make sure it saved in Settings.', true, session);
+      }else{
+        notice('Provider rate limited \u2014 wait a second and try again.', true, session);
+      }
     }else if(err && err.name === 'AbortError'){
       notice('The model took too long. Try again.', true, session);
     }else if(status){
