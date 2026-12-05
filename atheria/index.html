@@ -113,6 +113,8 @@
   .workspace.side-closed .side{display:none}
   .side{width:300px;flex:none;border-left:1px solid var(--line);background:var(--panel);
     overflow-y:auto;overflow-x:hidden;padding:12px 14px 20px;font-size:12px}
+  @keyframes sideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+  .side.side-in{animation:sideIn .22s cubic-bezier(.2,.8,.2,1) both}
   .side::-webkit-scrollbar{width:8px}
   .side::-webkit-scrollbar-thumb{background:#343434;border-radius:6px}
   .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -226,6 +228,10 @@
 
   .settings{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
   .settings[hidden]{display:none}
+  @keyframes settingsFade{from{opacity:0}to{opacity:1}}
+  @keyframes settingsCardIn{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:none}}
+  .settings:not([hidden]) .settings-back{animation:settingsFade .18s ease both}
+  .settings:not([hidden]) .settings-card{animation:settingsCardIn .24s cubic-bezier(.2,.8,.2,1) both}
   .settings-back{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
   .settings-card{position:relative;width:min(520px,100%);max-height:86vh;overflow:auto;background:#1d1d1d;
     border:1px solid #3a3a3a;border-radius:16px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95);padding:22px}
@@ -411,6 +417,7 @@
   @media(prefers-reduced-motion:reduce){
     .thread{scroll-behavior:auto}
     .ai-status.thinking::after{animation:none}
+    .settings:not([hidden]) .settings-back,.settings:not([hidden]) .settings-card,.side.side-in{animation:none}
   }
 </style>
 </head>
@@ -429,7 +436,6 @@
       <button class="gear" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09A1.7 1.7 0 0 0 21 10.97H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
       </button>
-      <button class="newchat" id="newChatBtn" type="button">New chat</button>
     </div>
   </div>
 </header>
@@ -667,7 +673,6 @@
   var form = document.getElementById('chatForm');
   var input = document.getElementById('input');
   var sendBtn = document.getElementById('sendBtn');
-  var newChatBtn = document.getElementById('newChatBtn');
   var attachBtn = document.getElementById('attachBtn');
   var attachTray = document.getElementById('attachTray');
   var fileInput = document.getElementById('fileInput');
@@ -675,6 +680,7 @@
   var settingsBtn = document.getElementById('settingsBtn');
   var statsBtn = document.getElementById('statsBtn');
   var workspace = document.getElementById('workspace');
+  var sideEl = document.getElementById('side');
   var sideClose = document.getElementById('sideClose');
   var personaInput = document.getElementById('personaInput');
   var personaToggle = document.getElementById('personaToggle');
@@ -830,7 +836,6 @@
       quotaNote.textContent = 'Free mode \u2014 no sign-up';
     }
     sendBtn.disabled = pending;
-    newChatBtn.disabled = pending;
     attachBtn.disabled = pending;
     if(tabNew) tabNew.disabled = pending;
     renderStats();
@@ -911,12 +916,20 @@
     renderDebugLog();
   }
 
-  function setSide(open){
+  function setSide(open, animate){
     sideOpen = !!open;
     if(workspace) workspace.classList.toggle('side-closed', !sideOpen);
     if(statsBtn) statsBtn.classList.toggle('on', sideOpen);
     writeStored(SIDE_KEY, sideOpen ? '1' : '0');
-    if(sideOpen) renderStats();
+    if(sideOpen){
+      renderStats();
+      if(animate && sideEl){
+        sideEl.classList.remove('side-in');
+        void sideEl.offsetWidth;
+        sideEl.classList.add('side-in');
+        setTimeout(function(){ sideEl.classList.remove('side-in'); }, 260);
+      }
+    }
   }
 
   function debugSnapshot(){
@@ -1862,11 +1875,6 @@
 
   function newChat(){
     if(pending) return;
-    var hasTurns = threadIn.querySelectorAll('.turn').length > 0;
-    if(!hasTurns){
-      input.focus();
-      return;
-    }
     createSession();
     input.focus();
   }
@@ -2106,7 +2114,6 @@
     updateSlash();
   });
 
-  newChatBtn.addEventListener('click', newChat);
   attachBtn.addEventListener('click', function(){ fileInput.click(); });
 
   fileInput.addEventListener('change', function(){
@@ -2115,7 +2122,7 @@
   });
 
   settingsBtn.addEventListener('click', openSettings);
-  statsBtn.addEventListener('click', function(){ setSide(!sideOpen); });
+  statsBtn.addEventListener('click', function(){ setSide(!sideOpen, true); });
   sideClose.addEventListener('click', function(){ setSide(false); });
   copyDebugBtn.addEventListener('click', function(){
     var text = debugSnapshot();
