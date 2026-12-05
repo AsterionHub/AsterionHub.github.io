@@ -158,25 +158,18 @@
   .workspace.chat-empty .thread{flex:0 0 auto;overflow:visible}
   .workspace.chat-empty .thread-in{max-width:760px;min-height:0;padding:0 24px 18px;display:flex;justify-content:center}
   .workspace.chat-empty .empty{margin:0;padding:0;opacity:1;text-align:center}
-  .workspace.chat-empty .empty h1{font-size:clamp(26px,3.4vw,34px);font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+  .workspace.chat-empty .empty-logo{width:108px;height:108px;margin-bottom:16px}
+  .workspace.chat-empty .empty h1{font-size:clamp(32px,4vw,42px);font-weight:700;letter-spacing:-.04em;color:var(--ink)}
   .workspace.chat-empty .composer-wrap{padding:0 24px 14px}
   .workspace.chat-empty .composer-in{max-width:760px}
   .workspace.chat-empty .composer{padding:15px 15px 13px 17px;border-radius:28px}
   .workspace.chat-empty .composer textarea{font-size:16px;min-height:32px;padding-bottom:12px}
   .workspace.chat-empty .statusline{display:none}
-  .hero-suggestions{display:none;flex-direction:column;gap:1px;margin-top:10px;padding:0 4px}
-  .workspace.chat-empty .hero-suggestions{display:flex}
-  .hero-suggestions button{display:flex;align-items:center;gap:13px;width:100%;padding:10px 12px;
-    border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:13.5px;
-    text-align:left;cursor:pointer;transition:background .15s,color .15s}
-  .hero-suggestions button:hover{background:var(--panel-2);color:var(--ink)}
-  .hero-suggestions svg{width:17px;height:17px;flex:none;color:var(--dim);pointer-events:none}
-  .hero-suggestions span{pointer-events:none}
   @media(max-width:640px){
     .workspace.chat-empty main{padding:12px 0 3vh}
     .workspace.chat-empty .thread-in{padding:0 14px 14px}
     .workspace.chat-empty .composer-wrap{padding:0 14px 10px}
-    .hero-suggestions button{padding:9px 8px;font-size:13px}
+    .workspace.chat-empty .empty-logo{width:84px;height:84px;margin-bottom:12px}
   }
 
   .turn{display:flex;flex-direction:column}
@@ -543,7 +536,8 @@
   <div class="thread" id="thread">
     <div class="thread-in" id="threadIn">
       <div class="empty" id="empty">
-        <h1 class="hero-title">How can I help, coen?</h1>
+        <img class="empty-logo" src="bird.png" alt="">
+        <h1 class="hero-title">Atheria.</h1>
       </div>
     </div>
   </div>
@@ -570,20 +564,6 @@
       </form>
       <div class="statusline">
         <span id="quotaNote">Free mode — no sign-up</span>
-      </div>
-      <div class="hero-suggestions" id="heroSuggestions">
-        <button type="button" data-prompt="Create an image of ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-          <span>Create an image or sticker</span>
-        </button>
-        <button type="button" data-prompt="Write or edit ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          <span>Write or edit</span>
-        </button>
-        <button type="button" data-prompt="Build something with code: ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg>
-          <span>Build something with code</span>
-        </button>
       </div>
     </div>
   </div>
@@ -784,7 +764,6 @@
   var bugOk = document.getElementById('bugOk');
   var bugSend = document.getElementById('bugSend');
   var clearAllBtn = document.getElementById('clearAll');
-  var heroSuggestions = document.getElementById('heroSuggestions');
   var tabList = document.getElementById('tabList');
   var tabNew = document.getElementById('tabNew');
   if(!thread || !threadIn || !form || !input || !sendBtn || !quotaNote) return;
@@ -2436,13 +2415,6 @@
   slashToggle.checked = slashEnabled;
   themeToggle.checked = theme === 'light';
   tabNew.addEventListener('click', newChat);
-  heroSuggestions.addEventListener('click', function(e){
-    var button = e.target.closest ? e.target.closest('button[data-prompt]') : null;
-    if(!button) return;
-    input.value = button.getAttribute('data-prompt') || '';
-    autoGrow();
-    input.focus();
-  });
   if(!loadSessions()){
     persistReady = true;
     createSession();
