@@ -92,21 +92,25 @@
     min-height:0;flex:1;padding:0 8px 14px;scrollbar-width:none}
   .tablist::-webkit-scrollbar{width:6px}
   .tablist::-webkit-scrollbar-thumb{background:#343434;border-radius:6px}
-  .tab{display:flex;align-items:center;gap:5px;width:100%;flex:none;
+  .tab{position:relative;display:flex;align-items:center;gap:5px;width:100%;flex:none;
     padding:7px 5px 7px 10px;border-radius:8px;border:1px solid transparent;
     color:var(--muted);font-size:12.5px;cursor:pointer;white-space:nowrap;
     transition:background .15s,border-color .15s,color .15s}
   .tab:hover{background:var(--panel-2);color:var(--ink)}
   .tab.active{background:var(--panel-2);border-color:var(--line);color:var(--ink)}
-  .tab-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
-  .tab-rename,.tab-close{width:20px;height:20px;flex:none;border:0;border-radius:5px;background:transparent;
-    color:var(--dim);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;
-    opacity:0;transition:opacity .12s,background .12s,color .12s}
+  .tab-title{flex:1;min-width:0;padding-right:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+  .tab-rename,.tab-close{position:absolute;top:50%;right:5px;width:20px;height:20px;border:0;border-radius:5px;
+    background:transparent;color:var(--dim);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;
+    transition:opacity .14s ease,transform .22s cubic-bezier(.2,.8,.2,1),background .12s,color .12s}
+  .tab-rename{opacity:.85;transform:translateY(-50%)}
+  .tab-close{opacity:0;pointer-events:none;transform:translateY(-50%) scale(.82)}
   .tab-rename svg{width:12px;height:12px;display:block;pointer-events:none}
-  .tab:hover .tab-rename,.tab:hover .tab-close,.tab.active .tab-rename{opacity:1}
+  .tab:hover .tab-rename,.tab.active .tab-rename{opacity:1}
+  .tab:hover .tab-rename,.tab:focus-within .tab-rename{transform:translate(-25px,-50%);color:var(--ink)}
+  .tab:hover .tab-close,.tab:focus-within .tab-close{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1);transition-delay:.07s,.07s,0s,0s}
   .tab-rename:hover,.tab-close:hover{background:rgba(127,127,127,.2);color:var(--ink)}
   .tab-rename-input{flex:1;min-width:0;height:20px;border-radius:5px;border:1px solid #4a4a4a;
-    background:#141414;color:var(--ink);font-size:12px;padding:0 5px;outline:none}
+    background:#141414;color:var(--ink);font-size:12px;padding:0 36px 0 5px;outline:none}
   .tabnew{width:28px;height:28px;flex:none;border-radius:8px;border:1px solid var(--line);background:transparent;
     color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;
     transition:background .15s,border-color .15s,color .15s}
