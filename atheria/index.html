@@ -298,9 +298,13 @@
   .switch input:checked + .track::after{transform:translateX(20px);background:#171717}
   .switch input:focus-visible + .track{outline:2px solid #8a8a8a;outline-offset:2px}
 
-  .theme-fade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;background:#f6f6f3;opacity:0;
-    pointer-events:none;transition:opacity .58s ease}
-  .theme-fade.on{opacity:1}
+  .theme-fade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;background:#f6f6f3;
+    opacity:0;pointer-events:none;
+    clip-path:circle(0px at var(--theme-x,50%) var(--theme-y,50%));
+    transition:clip-path .74s cubic-bezier(.76,0,.24,1),opacity .18s ease}
+  .theme-fade.on{opacity:1;clip-path:circle(160vmax at var(--theme-x,50%) var(--theme-y,50%))}
+  .theme-fade.on.off{opacity:0;clip-path:circle(160vmax at var(--theme-x,50%) var(--theme-y,50%));
+    transition:opacity .42s ease}
 
   .bug-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:32px;padding:0 12px;
     border-radius:999px;border:1px solid #3a3a3a;background:transparent;color:#d4d4d4;
@@ -872,14 +876,29 @@
       return;
     }
     if(fadeTimer) clearTimeout(fadeTimer);
+    var originX = window.innerWidth / 2;
+    var originY = window.innerHeight / 2;
+    if(themeToggle && themeToggle.getBoundingClientRect){
+      var rect = themeToggle.getBoundingClientRect();
+      if(rect.width || rect.height){
+        originX = rect.left + rect.width / 2;
+        originY = rect.top + rect.height / 2;
+      }
+    }
+    themeFade.style.setProperty('--theme-x', originX + 'px');
+    themeFade.style.setProperty('--theme-y', originY + 'px');
+    themeFade.classList.remove('off');
     themeFade.style.background = next === 'light' ? '#f6f6f3' : '#171717';
+    void themeFade.offsetWidth;
     themeFade.classList.add('on');
     fadeTimer = setTimeout(function(){
       applyTheme(next);
+      themeFade.classList.add('off');
       fadeTimer = setTimeout(function(){
-        themeFade.classList.remove('on');
-      }, 60);
-    }, 620);
+        themeFade.classList.remove('on', 'off');
+        fadeTimer = null;
+      }, 430);
+    }, 760);
   }
 
   function setSlashEnabled(on){
@@ -2319,7 +2338,11 @@
   slashToggle.checked = slashEnabled;
   themeToggle.checked = theme === 'light';
   tabNew.addEventListener('click', newChat);
-  if(!loadSessions()) createSession();
+  if(!loadSessions()){
+    persistReady = true;
+    createSession();
+    saveSessions();
+  }
   renderAttachTray();
   updateControls();
   autoGrow();
