@@ -444,17 +444,17 @@
     </div>
   </template>
 
-  <template id="infiniteBlock">
-    <p class="kick">INFINITE AI</p>
-    <h3>No limits.</h3>
-    <p class="engine-desc">talk to an ai that doesn't lecture you. live now, capped per day while we scale it.</p>
+  <template id="atheriaBlock">
+    <p class="kick">ATHERIA</p>
+    <h3>Ask anything.</h3>
+    <p class="engine-desc">talk to an assistant that doesn't lecture you. live now, free mode capped per day.</p>
     <ul>
       <li><span class="tick bullet" aria-hidden="true"></span><span><b>Live chat</b> — type, send, get an answer</span></li>
       <li><span class="tick bullet" aria-hidden="true"></span><span><b>No sign-up</b> — open the page and go</span></li>
-      <li><span class="tick bullet" aria-hidden="true"></span><span><b>Limited</b> — daily message cap for now</span></li>
+      <li><span class="tick bullet" aria-hidden="true"></span><span><b>Bring your own key</b> — optional, for provider limits</span></li>
     </ul>
     <div class="engine-side">
-      <a class="btn btn-inf" href="infinite/">Check it out →</a>
+      <a class="btn" href="atheria/">Check it out →</a>
     </div>
   </template>
 
@@ -562,7 +562,7 @@
     var tplUG=document.getElementById('unblockedBlock');
     var tplAI=document.getElementById('aipromptsBlock');
     var tplLeaked=document.getElementById('leakedBlock');
-    var tplInf=document.getElementById('infiniteBlock');
+    var tplAtheria=document.getElementById('atheriaBlock');
     if(!btn||!box) return;
     var original=Array.prototype.map.call(box.childNodes, function(n){ return n.cloneNode(true); });
     var roriginal=rbox?Array.prototype.map.call(rbox.childNodes, function(n){ return n.cloneNode(true); }):null;
@@ -570,7 +570,7 @@
       {left:null,  right:null},
       {left:tplYT, right:tplUG},
       {left:tplLeaked, right:tplAI},
-      {left:tplInf, right:null}
+      {left:tplAtheria, right:null}
     ];
     var state=0;
     function fill(el, frag){
@@ -591,7 +591,7 @@
       fill(box, makeFrag(s.left, original));
       box.classList.toggle('youtubed', s.left===tplYT);
       box.classList.toggle('leaked', s.left===tplLeaked);
-      box.classList.toggle('infinite', s.left===tplInf);
+      box.classList.toggle('atheria', s.left===tplAtheria);
       if(rbox && roriginal && roriginal.length){
         fill(rbox, makeFrag(s.right, roriginal));
         rbox.classList.toggle('rust', s.right===null);
