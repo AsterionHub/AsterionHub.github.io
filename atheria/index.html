@@ -80,7 +80,12 @@
   .chatbar-btn{display:none}
   .shell{flex:1;display:flex;min-height:0;min-width:0}
   .chatbar{width:230px;flex:none;border-right:1px solid var(--line);background:var(--panel);
-    display:flex;flex-direction:column;min-height:0}
+    display:flex;flex-direction:column;min-height:0;
+    position:relative;z-index:70;margin-top:-54px;height:calc(100% + 54px)}
+  .chatbar-brand{display:flex;align-items:center;gap:9px;height:54px;flex:none;padding:0 14px;
+    color:#e6e6e6;font-size:14px;font-weight:650;transition:background .15s}
+  .chatbar-brand:hover{background:rgba(255,255,255,.05);color:#fff}
+  .chatbar-brand img{width:19px;height:19px;object-fit:contain;flex:none}
   .chatbar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px 8px}
   .chatbar-head h2{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .tablist{display:flex;flex-direction:column;align-items:stretch;gap:2px;overflow-y:auto;overflow-x:hidden;
@@ -117,6 +122,7 @@
   @media(max-width:900px){
     .chatbar-btn{display:grid}
     .chatbar{position:fixed;top:0;bottom:0;left:0;width:min(280px,86vw);z-index:96;
+      margin-top:0;height:auto;
       transform:translateX(-100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);
       box-shadow:30px 0 70px -40px rgba(0,0,0,.95)}
     body.chatbar-open .chatbar{transform:none}
@@ -174,7 +180,6 @@
     color:#b5b5b5;cursor:pointer;transition:background .15s,color .15s}
   .act:hover{background:#262626;color:#fff}
   .act svg{width:16px;height:16px;display:block;pointer-events:none}
-  .act.on{color:#fff}
   .act.copied{color:#d7ffd9}
   .turn.err .ai-status{color:#e8a3ad}
   .turn.err .ai-text{color:#d7a6ad}
@@ -426,6 +431,8 @@
   html[data-theme="light"] .switch input:checked + .track{background:#c9a95f}
   html[data-theme="light"] .switch .track::after{background:#fff}
   html[data-theme="light"] .switch input:checked + .track::after{background:#1d1d1d}
+  html[data-theme="light"] .chatbar-brand{color:#1d1d1d}
+  html[data-theme="light"] .chatbar-brand:hover{background:rgba(0,0,0,.05);color:#000}
 
   @media(prefers-reduced-motion:reduce){
     .thread{scroll-behavior:auto}
@@ -439,15 +446,7 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="topbar-left">
-      <button class="gear chatbar-btn" id="chatbarBtn" type="button" aria-label="Show chats" title="Show chats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-      </button>
-      <a class="brand" href="../" title="Asterion home">
-        <img src="bird.png" alt="">
-        Atheria
-      </a>
-    </div>
+    <div class="topbar-left"></div>
     <div class="topbar-right">
       <button class="bug-btn" id="bugTab" type="button" aria-label="Report a bug" title="Report a bug">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8a4 4 0 0 1 4 4v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2a4 4 0 0 1 4-4Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M3 13h2M19 13h2M4 19l2-1.4M20 19l-2-1.4M4 8l2 1.4M20 8l-2 1.4"/></svg>
@@ -459,6 +458,10 @@
 
 <div class="shell">
 <aside class="chatbar" id="chatbar" aria-label="Chats">
+  <a class="chatbar-brand" href="../" title="Asterion home">
+    <img src="bird.png" alt="">
+    <span>Atheria</span>
+  </a>
   <div class="chatbar-head">
     <h2>Chats</h2>
     <button class="tabnew" id="tabNew" type="button" aria-label="New chat" title="New chat">+</button>
@@ -667,7 +670,6 @@
   var fileInput = document.getElementById('fileInput');
   var quotaNote = document.getElementById('quotaNote');
   var settingsBtn = document.getElementById('settingsBtn');
-  var chatbarBtn = document.getElementById('chatbarBtn');
   var chatbarBack = document.getElementById('chatbarBack');
   var personaWarn = document.getElementById('personaWarn');
   var personaWarnYes = document.getElementById('personaWarnYes');
@@ -1548,26 +1550,6 @@
 
     addAction(turn, 'Copy', 'copy', function(btn){ copyText(reply, btn); });
     addAction(turn, 'Regenerate', 'retry', function(){ regenerate(); });
-    var up = addAction(turn, 'Good response', 'up', function(btn){
-      btn.classList.toggle('on');
-      var down = btn.parentNode.querySelector('[aria-label="Bad response"]');
-      if(down && btn.classList.contains('on')) down.classList.remove('on');
-    });
-    var down = addAction(turn, 'Bad response', 'down', function(btn){
-      btn.classList.toggle('on');
-      if(up.classList.contains('on')) up.classList.remove('on');
-    });
-    addAction(turn, 'Share conversation', 'share', function(btn){
-      var list = (turn.session && turn.session.history) || history;
-      var text = list.map(function(m){
-        return (m.role === 'user' ? 'You: ' : 'Atheria: ') + contentToText(m.content);
-      }).join('\n\n');
-      if(navigator.share){
-        navigator.share({ title: 'Atheria \u2014 Asterion', text: text }).catch(function(){});
-      }else{
-        copyText(text, btn);
-      }
-    });
   }
 
   function addAction(turn, label, iconName, handler){
@@ -2184,9 +2166,6 @@
   });
 
   settingsBtn.addEventListener('click', openSettings);
-  chatbarBtn.addEventListener('click', function(){
-    document.body.classList.toggle('chatbar-open');
-  });
   chatbarBack.addEventListener('click', closeChatbar);
   settingsClose.addEventListener('click', closeSettings);
   settingsBack.addEventListener('click', closeSettings);
